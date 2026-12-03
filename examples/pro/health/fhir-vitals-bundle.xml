@@ -25,9 +25,11 @@
   Collaborate, closes that off structurally rather than by author care.
 
   FhirBloodPressureRender exists because the naive rendering, two
-  independent Observations coded 8480-6 and 8462-4, looks reasonable and is
+  independent Observations coded 8480-6 (Systolic blood pressure) and
+  8462-4 (Diastolic blood pressure), looks reasonable and is
   not conformant: the spec's own bp profile requires one Observation coded
-  85354-9 carrying both readings as components, no top-level value at all.
+  85354-9 (Blood pressure panel with all children optional) carrying both
+  readings as components, no top-level value at all.
   Running the real validator is what caught this; well-formed JSON alone
   would not have.
 

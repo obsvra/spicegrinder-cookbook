@@ -1,0 +1,112 @@
+# 106 ICD-10-CM codes valid for FY2027 and their long descriptions, unchanged (code<TAB>description; no dots).
+# Source: CDC. Centers for Disease Control and Prevention, National Center for Health Statistics, ICD-10-CM FY2027 code descriptions
+# (https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/), otherwise available on CDC's website for no charge.
+# ICD-10-CM is the U.S. clinical modification of WHO's ICD-10. Its use does not imply endorsement by CDC, HHS or the U.S. Government.
+# Built by build_icd10cm_table.py (python3 build_icd10cm_table.py --help).
+code	description
+I10	Essential (primary) hypertension
+E119	Type 2 diabetes mellitus without complications
+E785	Hyperlipidemia, unspecified
+E782	Mixed hyperlipidemia
+E1165	Type 2 diabetes mellitus with hyperglycemia
+E1122	Type 2 diabetes mellitus with diabetic chronic kidney disease
+E1140	Type 2 diabetes mellitus with diabetic neuropathy, unspecified
+E039	Hypothyroidism, unspecified
+E669	Obesity, unspecified
+E6601	Morbid (severe) obesity due to excess calories
+E559	Vitamin D deficiency, unspecified
+D649	Anemia, unspecified
+D509	Iron deficiency anemia, unspecified
+K219	Gastro-esophageal reflux disease without esophagitis
+K5900	Constipation, unspecified
+K589	Irritable bowel syndrome, unspecified
+K5730	Diverticulosis of large intestine without perforation or abscess without bleeding
+N390	Urinary tract infection, site not specified
+N400	Benign prostatic hyperplasia without lower urinary tract symptoms
+N1830	Chronic kidney disease, stage 3 unspecified
+N189	Chronic kidney disease, unspecified
+J069	Acute upper respiratory infection, unspecified
+J029	Acute pharyngitis, unspecified
+J0190	Acute sinusitis, unspecified
+J209	Acute bronchitis, unspecified
+J189	Pneumonia, unspecified organism
+J45909	Unspecified asthma, uncomplicated
+J449	Chronic obstructive pulmonary disease, unspecified
+J441	Chronic obstructive pulmonary disease with (acute) exacerbation
+J301	Allergic rhinitis due to pollen
+J329	Chronic sinusitis, unspecified
+R059	Cough, unspecified
+R0602	Shortness of breath
+R509	Fever, unspecified
+R519	Headache, unspecified
+R109	Unspecified abdominal pain
+R1084	Generalized abdominal pain
+R110	Nausea
+R197	Diarrhea, unspecified
+R42	Dizziness and giddiness
+R5383	Other fatigue
+R739	Hyperglycemia, unspecified
+R030	Elevated blood-pressure reading, without diagnosis of hypertension
+R0789	Other chest pain
+M5459	Other low back pain
+M5450	Low back pain, unspecified
+M542	Cervicalgia
+M25561	Pain in right knee
+M25562	Pain in left knee
+M1990	Unspecified osteoarthritis, unspecified site
+M1711	Unilateral primary osteoarthritis, right knee
+M1712	Unilateral primary osteoarthritis, left knee
+M797	Fibromyalgia
+M7910	Myalgia, unspecified site
+M62838	Other muscle spasm
+G4733	Obstructive sleep apnea (adult) (pediatric)
+G43909	Migraine, unspecified, not intractable, without status migrainosus
+G479	Sleep disorder, unspecified
+G8929	Other chronic pain
+F329	Major depressive disorder, single episode, unspecified
+F419	Anxiety disorder, unspecified
+F411	Generalized anxiety disorder
+F3341	Major depressive disorder, recurrent, in partial remission
+F909	Attention-deficit hyperactivity disorder, unspecified type
+F17210	Nicotine dependence, cigarettes, uncomplicated
+F1010	Alcohol abuse, uncomplicated
+Z0000	Encounter for general adult medical examination without abnormal findings
+Z0001	Encounter for general adult medical examination with abnormal findings
+Z23	Encounter for immunization
+Z1231	Encounter for screening mammogram for malignant neoplasm of breast
+Z1211	Encounter for screening for malignant neoplasm of colon
+Z79899	Other long term (current) drug therapy
+Z7901	Long term (current) use of anticoagulants
+Z7984	Long term (current) use of oral hypoglycemic drugs
+Z7982	Long term (current) use of aspirin
+Z87891	Personal history of nicotine dependence
+Z9181	History of falling
+Z6841	Body mass index [BMI] 40.0-44.9, adult
+I480	Paroxysmal atrial fibrillation
+I2510	Atherosclerotic heart disease of native coronary artery without angina pectoris
+I509	Heart failure, unspecified
+I639	Cerebral infarction, unspecified
+I739	Peripheral vascular disease, unspecified
+I872	Venous insufficiency (chronic) (peripheral)
+H6690	Otitis media, unspecified, unspecified ear
+H1013	Acute atopic conjunctivitis, bilateral
+H5213	Myopia, bilateral
+L309	Dermatitis, unspecified
+L089	Local infection of the skin and subcutaneous tissue, unspecified
+L700	Acne vulgaris
+B349	Viral infection, unspecified
+B370	Candidal stomatitis
+A084	Viral intestinal infection, unspecified
+A499	Bacterial infection, unspecified
+S83511A	Sprain of anterior cruciate ligament of right knee, initial encounter
+S93401A	Sprain of unspecified ligament of right ankle, initial encounter
+T7840XA	Allergy, unspecified, initial encounter
+W19XXXA	Unspecified fall, initial encounter
+O0901	Supervision of pregnancy with history of infertility, first trimester
+O80	Encounter for full-term uncomplicated delivery
+Z3A20	20 weeks gestation of pregnancy
+Z331	Pregnant state, incidental
+E871	Hypo-osmolality and hyponatremia
+E876	Hypokalemia
+D72829	Elevated white blood cell count, unspecified
+R7303	Prediabetes

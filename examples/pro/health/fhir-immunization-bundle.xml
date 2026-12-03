@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A FHIR R4 Bundle for one infant's vaccination visit (Pro; TODO-118): a patient, the Encounter, and two Immunization resources
+  given at it, each with a CDC CVX vaccine code, a lot number and a dose number, pointing at the encounter. It builds on
+  fhir-encounter-bundle.xml beside it.
+
+  Source of the CVX codes: CDC. cdc-cvx/CVX.txt, beside this file, is CDC's CVX code set, unchanged; it is otherwise available on
+  CDC's website for no charge (www2.cdc.gov/vaccines/iis/iisstandards/vaccines.asp?rpt=cvx), and its use here does not imply
+  endorsement by CDC, HHS or the United States Government (cdc-cvx/README.txt has the full notice).
+
+  The doses here are illustrative, not a vaccination schedule: for which vaccines a child should get, and when, see CDC's current
+  child and adolescent immunization schedule.
+
+  Run it with raw output, which writes the Bundle verbatim: grind with a count of 1, raw format and quiet on this file (each of
+  those is a grind option written with two leading hyphens; an XML comment cannot contain a double hyphen).
+
+  HL7, FHIR and the FHIR [FLAME DESIGN] are the registered trademarks of Health Level Seven International and their use does
+  not constitute endorsement by HL7.
+-->
+<dataset columns="bundle" seed="42">
+	<root node="ShotsBundle"/>
+	<nodes>
+		<FhirBundleAssembler name="ShotsBundle" id="shots-1" type="collection">
+			<input name="Pat"/>
+			<input name="Visit"/>
+			<input name="DTaP1"/>
+			<input name="IPV1"/>
+		</FhirBundleAssembler>
+
+		<FhirIdRegistry name="Ids"/>
+
+		<FhirPatientRender name="Pat" collaborate.idRegistry="Ids">
+			<input name="Who" role="person"/>
+			<input name="DOB" role="birthDate"/>
+		</FhirPatientRender>
+
+		<PersonAssembler name="Who">
+			<input name="GenderGiven" role="genderGiven"/>
+			<input name="Surname" role="surname"/>
+		</PersonAssembler>
+
+		<Mix name="GenderGiven">
+			<input name="MaleBranch" weight="0.5"/>
+			<input name="FemaleBranch" weight="0.5"/>
+		</Mix>
+
+		<Append name="MaleBranch">
+			<input name="MaleLabel"/>
+			<input name="MaleGivenFile"/>
+		</Append>
+		<Constant name="MaleLabel" value="male" type="string"/>
+		<FlatFile name="MaleGivenFile" file="male_names.csv" mode="unweighted"/>
+
+		<Append name="FemaleBranch">
+			<input name="FemaleLabel"/>
+			<input name="FemaleGivenFile"/>
+		</Append>
+		<Constant name="FemaleLabel" value="female" type="string"/>
+		<FlatFile name="FemaleGivenFile" file="female_names.csv" mode="unweighted"/>
+
+		<FlatFile name="Surname" file="surnames.csv" mode="unweighted"/>
+
+		<Constant name="DOB" value="2025-11-02" type="string"/>
+
+		<!-- The visit: an ambulatory encounter on 2026-01-02 starting at 08:50 UTC and lasting 15 to 40 minutes, at a
+		     clinic named by a fixed reference, so it spans the observations' fixed effective time, 09:00 UTC. It is
+		     rendered after Pat (bundle order), so its subject is this bundle's patient, and before the observations,
+		     which point at it through collaborate.encounter. In a model of many visits, the date and time would come
+		     from Date and Time nodes instead of constants. -->
+		<FhirEncounterRender name="Visit" class="AMB" status="finished" timezone="Z"
+			collaborate.idRegistry="Ids"
+			collaborate.patient="Pat">
+			<input name="VisitDate" role="date"/>
+			<input name="VisitTime" role="time"/>
+			<input name="VisitMinutes" role="minutes"/>
+			<input name="Clinic" role="serviceProvider"/>
+		</FhirEncounterRender>
+		<Constant name="VisitDate" value="2026-01-02" type="string"/>
+		<Constant name="VisitTime" value="08:50:00" type="string"/>
+		<Uniform name="VisitMinutes" min="15" max="40"/>
+		<Constant name="Clinic" value="Organization/clinic-1" type="string"/>
+
+		<!-- Two doses given at the visit, each pointing at it through collaborate.encounter. The CVX codes are
+		     looked up in CDC's file beside this model (cdc-cvx/CVX.txt), which supplies their displays: 20 DTaP and
+		     10 IPV. These doses only show the render; for what a child should get and when, see CDC's current
+		     immunization schedule, not this sample. -->
+		<FhirImmunizationRender name="DTaP1" cvx="20" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Visit">
+			<input name="ShotDate1" role="date"/>
+			<input name="DTaPLot" role="lot"/>
+			<input name="DoseOne1" role="dose"/>
+		</FhirImmunizationRender>
+		<FhirImmunizationRender name="IPV1" cvx="10" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Visit">
+			<input name="ShotDate2" role="date"/>
+			<input name="IPVLot" role="lot"/>
+			<input name="DoseOne2" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="ShotDate1" value="2026-01-02" type="string"/>
+		<Constant name="ShotDate2" value="2026-01-02" type="string"/>
+		<Constant name="DTaPLot" value="LOT-D1234" type="string"/>
+		<Constant name="IPVLot" value="LOT-P5678" type="string"/>
+		<Constant name="DoseOne1" value="1" type="int"/>
+		<Constant name="DoseOne2" value="1" type="int"/>
+	</nodes>
+</dataset>

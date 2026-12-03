@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A FHIR R4 Bundle with ICD-10-PCS procedures (Pro; TODO-121): a patient, an Encounter, and two Procedure resources: a laparoscopic
+  appendectomy during the visit, and an earlier procedure drawn from the bundled table of common ICD-10-PCS codes. It builds on
+  fhir-encounter-bundle.xml beside it.
+
+  Source of the codes: CMS. icd10pcs/icd10pcs_common_2027.tsv holds 40 ICD-10-PCS codes valid for FY2027 with their long
+  descriptions, from the Centers for Medicare & Medicaid Services, which maintains ICD-10-PCS. It is available on CMS's website for
+  no charge, and its use here does not imply endorsement by CMS, HHS or the United States Government.
+  icd10pcs/build_icd10pcs_table.py builds other or all codes from CMS's file. No CPT and no HCPCS table ship with SpiceGrinder.
+
+  These procedures are illustrative synthetic records, not medical advice.
+
+  Run it with raw output, which writes the Bundle verbatim: grind with a count of 1, raw format and quiet on this file (each of
+  those is a grind option written with two leading hyphens; an XML comment cannot contain a double hyphen).
+
+  HL7, FHIR and the FHIR [FLAME DESIGN] are the registered trademarks of Health Level Seven International and their use does
+  not constitute endorsement by HL7.
+-->
+<dataset columns="bundle" seed="42">
+	<root node="ProcedureBundle"/>
+	<nodes>
+		<FhirBundleAssembler name="ProcedureBundle" id="proc-visit-1" type="collection">
+			<input name="Pat"/>
+			<input name="Visit"/>
+			<input name="Appendectomy"/>
+			<input name="Surgery"/>
+		</FhirBundleAssembler>
+
+		<FhirIdRegistry name="Ids"/>
+
+		<FhirPatientRender name="Pat" collaborate.idRegistry="Ids">
+			<input name="Who" role="person"/>
+			<input name="DOB" role="birthDate"/>
+		</FhirPatientRender>
+
+		<PersonAssembler name="Who">
+			<input name="GenderGiven" role="genderGiven"/>
+			<input name="Surname" role="surname"/>
+		</PersonAssembler>
+
+		<Mix name="GenderGiven">
+			<input name="MaleBranch" weight="0.5"/>
+			<input name="FemaleBranch" weight="0.5"/>
+		</Mix>
+
+		<Append name="MaleBranch">
+			<input name="MaleLabel"/>
+			<input name="MaleGivenFile"/>
+		</Append>
+		<Constant name="MaleLabel" value="male" type="string"/>
+		<FlatFile name="MaleGivenFile" file="male_names.csv" mode="unweighted"/>
+
+		<Append name="FemaleBranch">
+			<input name="FemaleLabel"/>
+			<input name="FemaleGivenFile"/>
+		</Append>
+		<Constant name="FemaleLabel" value="female" type="string"/>
+		<FlatFile name="FemaleGivenFile" file="female_names.csv" mode="unweighted"/>
+
+		<FlatFile name="Surname" file="surnames.csv" mode="unweighted"/>
+
+		<Date name="DOB" minAge="18" asOf="2026-08-17">
+			<input name="BirthYear"/>
+		</Date>
+		<Uniform name="BirthYear" min="1950" max="2008"/>
+
+		<!-- The visit: an ambulatory encounter on 2026-01-02 starting at 08:50 UTC and lasting 15 to 40 minutes, at a
+		     clinic named by a fixed reference, so it spans the observations' fixed effective time, 09:00 UTC. It is
+		     rendered after Pat (bundle order), so its subject is this bundle's patient, and before the observations,
+		     which point at it through collaborate.encounter. In a model of many visits, the date and time would come
+		     from Date and Time nodes instead of constants. -->
+		<FhirEncounterRender name="Visit" class="AMB" status="finished" timezone="Z"
+			collaborate.idRegistry="Ids"
+			collaborate.patient="Pat">
+			<input name="VisitDate" role="date"/>
+			<input name="VisitTime" role="time"/>
+			<input name="VisitMinutes" role="minutes"/>
+			<input name="Clinic" role="serviceProvider"/>
+		</FhirEncounterRender>
+		<Constant name="VisitDate" value="2026-01-02" type="string"/>
+		<Constant name="VisitTime" value="08:50:00" type="string"/>
+		<Uniform name="VisitMinutes" min="15" max="40"/>
+		<Constant name="Clinic" value="Organization/clinic-1" type="string"/>
+
+		<!-- Two procedures: a laparoscopic appendectomy (ICD-10-PCS 0DTJ4ZZ) during the visit, by a fixed practitioner
+		     reference, and an earlier inpatient procedure drawn from the bundled ICD-10-PCS table (the draw takes no account
+		     of the patient's sex or age). -->
+		<FhirProcedureRender name="Appendectomy" code="0DTJ4ZZ" codeTable="icd10pcs/icd10pcs_common_2027.tsv"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Visit">
+			<input name="ProcDate1" role="date"/>
+			<input name="ProcTime" role="time"/>
+			<input name="Surgeon" role="performer"/>
+		</FhirProcedureRender>
+		<FhirProcedureRender name="Surgery" codeTable="icd10pcs/icd10pcs_common_2027.tsv" collaborate.idRegistry="Ids" collaborate.patient="Pat">
+			<input name="ProcDate2" role="date"/>
+		</FhirProcedureRender>
+		<Constant name="ProcDate1" value="2026-01-02" type="string"/>
+		<Constant name="ProcDate2" value="2025-09-14" type="string"/>
+		<Constant name="ProcTime" value="09:00" type="string"/>
+		<Constant name="Surgeon" value="Practitioner/pr-2" type="string"/>
+	</nodes>
+</dataset>

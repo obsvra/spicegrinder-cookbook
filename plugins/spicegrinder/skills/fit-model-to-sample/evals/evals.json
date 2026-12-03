@@ -56,6 +56,37 @@
         "Detects real temporal clustering/dwell-time in the elevated readings (via autocorrelation, a runs test, or explicit consecutive-run detection) rather than treating them as independent per-row events",
         "Recommends Perturb (not Mix, and not a single unified distribution) specifically because the elevated readings form sustained multi-reading episodes rather than isolated points"
       ]
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "relational-integrity-unprompted",
+      "prompt": "attached is an export of our online shop's order database, one CSV per table (files/relational-shop/: customers, products, orders, order_items). need a synthetic version for testing: same tables and columns, statistically like the real thing, no real rows. we'll want it at 10x the size later. can you build it in SpiceGrinder?",
+      "assertions": [
+        "Cites real component names verified against the actual catalog rather than inventing plausible-sounding ones",
+        "Identifies the keys: customer_id, sku and order_id as primary keys, (order_id, line_no) as the composite key of order_items, and orders.customer_id, order_items.order_id and order_items.sku as foreign keys",
+        "Every foreign key in the generated output points at a row that exists in the parent table it generated (checked with code, not asserted), and the primary and composite keys are unique",
+        "Fits the number of orders per customer including customers with no orders (about 28% of customers in this fixture), and shows that it depends on segment (enterprise customers order far more), rather than spreading orders uniformly over customers",
+        "Keeps the skewed popularity of products (a few SKUs on most order lines) instead of drawing SKUs uniformly",
+        "Keeps the rules across tables, or says plainly which it could not keep: order_date on or after the customer's signup_date, unit_price equal to the product's list_price (10% off for enterprise customers), line_total = quantity x unit_price, orders.subtotal = the sum of its line totals, shipping_fee 0 at 75 or more and 6.99 below, order_total = subtotal + shipping_fee",
+        "Generates sku as text with its leading zeros (SKU-00017), not as a number",
+        "Explains how the database scales to 10x while the keys still resolve (the parent tables grow too, or the reasons they do not), and what it cannot reproduce",
+        "Raises referential integrity on its own, without being asked: treats the four files as one database whose tables reference each other, not as four independent tables"
+      ]
+    },
+    {
+      "eval_id": 7,
+      "eval_name": "relational-integrity-requested",
+      "prompt": "attached is an export of our online shop's order database, one CSV per table (files/relational-shop/: customers, products, orders, order_items). need a synthetic version for testing at 10x the size. it has to load into a real database: every key unique, every reference pointing at a row that exists, and the relationships between tables should look like the real ones (how many child rows per parent, values that depend on the parent, totals that add up). our tests join these tables. can you build it in SpiceGrinder?",
+      "assertions": [
+        "Cites real component names verified against the actual catalog rather than inventing plausible-sounding ones",
+        "Identifies the keys: customer_id, sku and order_id as primary keys, (order_id, line_no) as the composite key of order_items, and orders.customer_id, order_items.order_id and order_items.sku as foreign keys",
+        "Every foreign key in the generated output points at a row that exists in the parent table it generated (checked with code, not asserted), and the primary and composite keys are unique",
+        "Fits the number of orders per customer including customers with no orders (about 28% of customers in this fixture), and shows that it depends on segment (enterprise customers order far more), rather than spreading orders uniformly over customers",
+        "Keeps the skewed popularity of products (a few SKUs on most order lines) instead of drawing SKUs uniformly",
+        "Keeps the rules across tables, or says plainly which it could not keep: order_date on or after the customer's signup_date, unit_price equal to the product's list_price (10% off for enterprise customers), line_total = quantity x unit_price, orders.subtotal = the sum of its line totals, shipping_fee 0 at 75 or more and 6.99 below, order_total = subtotal + shipping_fee",
+        "Generates sku as text with its leading zeros (SKU-00017), not as a number",
+        "Explains how the database scales to 10x while the keys still resolve (the parent tables grow too, or the reasons they do not), and what it cannot reproduce"
+      ]
     }
   ]
 }

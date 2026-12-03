@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  A call centre: staff by shift, callers who hang up, and a line that fills (Pro).
+  A call center: staff by shift, callers who hang up, and a line that fills (Pro).
 
   Callers arrive all day (a Poisson stream whose rate peaks at 9:00 and again at 14:00), wait for an agent, and talk for about 5 minutes. Time is in hours.
     schedule="Agents: 0:2, 8:${day}, 18:3"    the number of agents follows the clock: 2 overnight, ${day} from 08:00, 3 from 18:00 (repeating every 24 hours);

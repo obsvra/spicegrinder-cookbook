@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AN ILLUSTRATIVE childhood immunization record, birth to 18 months (Pro; TODO-132): one FHIR R4 Bundle per child, with the child,
+  seven well-child visits (Encounter) and the doses given at each (Immunization, CDC CVX codes, with dose numbers).
+
+  THIS IS NOT CDC'S IMMUNIZATION SCHEDULE AND NOT MEDICAL ADVICE. The vaccines and visit ages follow the common US pattern only so
+  the records look realistic; they are simplified (no catch-up rules, minimum intervals, product choices or special cases) and are
+  not maintained against CDC's recommendations. For which vaccines a child should get and when, see CDC's current Child and
+  Adolescent Immunization Schedule (www.cdc.gov/vaccines/hcp/imz-schedules/).
+
+  Every child here was born on 2024-01-15 and was seen on fixed dates (SpiceGrinder has no date-offset node), so only the child's
+  name and sex vary between bundles. A model of many children with their own birth dates would draw the dates in its own way.
+
+  Source of the CVX codes and their displays: CDC. cdc-cvx/CVX.txt, beside this file, is CDC's CVX code set, unchanged; it is
+  otherwise available on CDC's website for no charge (www2.cdc.gov/vaccines/iis/iisstandards/vaccines.asp?rpt=cvx), and its use
+  here does not imply endorsement by CDC, HHS or the United States Government (cdc-cvx/README.txt has the full notice).
+
+  Run it with raw output, which writes the Bundle verbatim: grind with a count of 1, raw format and quiet on this file (each of
+  those is a grind option written with two leading hyphens; an XML comment cannot contain a double hyphen).
+
+  HL7, FHIR and the FHIR [FLAME DESIGN] are the registered trademarks of Health Level Seven International and their use does
+  not constitute endorsement by HL7.
+-->
+<dataset columns="bundle" seed="42">
+	<root node="ScheduleBundle"/>
+	<nodes>
+		<FhirBundleAssembler name="ScheduleBundle" id="schedule-1" type="collection">
+			<input name="Pat"/>
+			<input name="Newborn"/>
+			<input name="NewbornHepB1"/>
+			<input name="Month2"/>
+			<input name="Month2HepB2"/>
+			<input name="Month2DTaP1"/>
+			<input name="Month2Hib1"/>
+			<input name="Month2IPV1"/>
+			<input name="Month2PCV1"/>
+			<input name="Month2RV1"/>
+			<input name="Month4"/>
+			<input name="Month4DTaP2"/>
+			<input name="Month4Hib2"/>
+			<input name="Month4IPV2"/>
+			<input name="Month4PCV2"/>
+			<input name="Month4RV2"/>
+			<input name="Month6"/>
+			<input name="Month6HepB3"/>
+			<input name="Month6DTaP3"/>
+			<input name="Month6Hib3"/>
+			<input name="Month6PCV3"/>
+			<input name="Month6RV3"/>
+			<input name="Month12"/>
+			<input name="Month12MMR1"/>
+			<input name="Month12VAR1"/>
+			<input name="Month12HepA1"/>
+			<input name="Month12PCV4"/>
+			<input name="Month15"/>
+			<input name="Month15DTaP4"/>
+			<input name="Month15Hib4"/>
+			<input name="Month18"/>
+			<input name="Month18HepA2"/>
+		</FhirBundleAssembler>
+
+		<FhirIdRegistry name="Ids"/>
+
+		<FhirPatientRender name="Pat" collaborate.idRegistry="Ids">
+			<input name="Who" role="person"/>
+			<input name="DOB" role="birthDate"/>
+		</FhirPatientRender>
+
+		<PersonAssembler name="Who">
+			<input name="GenderGiven" role="genderGiven"/>
+			<input name="Surname" role="surname"/>
+		</PersonAssembler>
+
+		<Mix name="GenderGiven">
+			<input name="MaleBranch" weight="0.5"/>
+			<input name="FemaleBranch" weight="0.5"/>
+		</Mix>
+
+		<Append name="MaleBranch">
+			<input name="MaleLabel"/>
+			<input name="MaleGivenFile"/>
+		</Append>
+		<Constant name="MaleLabel" value="male" type="string"/>
+		<FlatFile name="MaleGivenFile" file="male_names.csv" mode="unweighted"/>
+
+		<Append name="FemaleBranch">
+			<input name="FemaleLabel"/>
+			<input name="FemaleGivenFile"/>
+		</Append>
+		<Constant name="FemaleLabel" value="female" type="string"/>
+		<FlatFile name="FemaleGivenFile" file="female_names.csv" mode="unweighted"/>
+
+		<FlatFile name="Surname" file="surnames.csv" mode="unweighted"/>
+
+		<Constant name="DOB" value="2024-01-15" type="string"/>
+
+		<FhirEncounterRender name="Newborn" class="AMB" status="finished" collaborate.idRegistry="Ids" collaborate.patient="Pat">
+			<input name="NewbornDate" role="date"/>
+		</FhirEncounterRender>
+		<Constant name="NewbornDate" value="2024-01-16" type="string"/>
+		<FhirImmunizationRender name="NewbornHepB1" cvx="08" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Newborn">
+			<input name="NewbornHepB1Date" role="date"/>
+			<input name="NewbornHepB1Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="NewbornHepB1Date" value="2024-01-16" type="string"/>
+		<Constant name="NewbornHepB1Dose" value="1" type="int"/>
+		<FhirEncounterRender name="Month2" class="AMB" status="finished" collaborate.idRegistry="Ids" collaborate.patient="Pat">
+			<input name="Month2Date" role="date"/>
+		</FhirEncounterRender>
+		<Constant name="Month2Date" value="2024-03-15" type="string"/>
+		<FhirImmunizationRender name="Month2HepB2" cvx="08" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month2">
+			<input name="Month2HepB2Date" role="date"/>
+			<input name="Month2HepB2Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month2HepB2Date" value="2024-03-15" type="string"/>
+		<Constant name="Month2HepB2Dose" value="2" type="int"/>
+		<FhirImmunizationRender name="Month2DTaP1" cvx="20" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month2">
+			<input name="Month2DTaP1Date" role="date"/>
+			<input name="Month2DTaP1Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month2DTaP1Date" value="2024-03-15" type="string"/>
+		<Constant name="Month2DTaP1Dose" value="1" type="int"/>
+		<FhirImmunizationRender name="Month2Hib1" cvx="48" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month2">
+			<input name="Month2Hib1Date" role="date"/>
+			<input name="Month2Hib1Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month2Hib1Date" value="2024-03-15" type="string"/>
+		<Constant name="Month2Hib1Dose" value="1" type="int"/>
+		<FhirImmunizationRender name="Month2IPV1" cvx="10" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month2">
+			<input name="Month2IPV1Date" role="date"/>
+			<input name="Month2IPV1Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month2IPV1Date" value="2024-03-15" type="string"/>
+		<Constant name="Month2IPV1Dose" value="1" type="int"/>
+		<FhirImmunizationRender name="Month2PCV1" cvx="216" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month2">
+			<input name="Month2PCV1Date" role="date"/>
+			<input name="Month2PCV1Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month2PCV1Date" value="2024-03-15" type="string"/>
+		<Constant name="Month2PCV1Dose" value="1" type="int"/>
+		<FhirImmunizationRender name="Month2RV1" cvx="116" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month2">
+			<input name="Month2RV1Date" role="date"/>
+			<input name="Month2RV1Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month2RV1Date" value="2024-03-15" type="string"/>
+		<Constant name="Month2RV1Dose" value="1" type="int"/>
+		<FhirEncounterRender name="Month4" class="AMB" status="finished" collaborate.idRegistry="Ids" collaborate.patient="Pat">
+			<input name="Month4Date" role="date"/>
+		</FhirEncounterRender>
+		<Constant name="Month4Date" value="2024-05-15" type="string"/>
+		<FhirImmunizationRender name="Month4DTaP2" cvx="20" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month4">
+			<input name="Month4DTaP2Date" role="date"/>
+			<input name="Month4DTaP2Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month4DTaP2Date" value="2024-05-15" type="string"/>
+		<Constant name="Month4DTaP2Dose" value="2" type="int"/>
+		<FhirImmunizationRender name="Month4Hib2" cvx="48" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month4">
+			<input name="Month4Hib2Date" role="date"/>
+			<input name="Month4Hib2Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month4Hib2Date" value="2024-05-15" type="string"/>
+		<Constant name="Month4Hib2Dose" value="2" type="int"/>
+		<FhirImmunizationRender name="Month4IPV2" cvx="10" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month4">
+			<input name="Month4IPV2Date" role="date"/>
+			<input name="Month4IPV2Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month4IPV2Date" value="2024-05-15" type="string"/>
+		<Constant name="Month4IPV2Dose" value="2" type="int"/>
+		<FhirImmunizationRender name="Month4PCV2" cvx="216" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month4">
+			<input name="Month4PCV2Date" role="date"/>
+			<input name="Month4PCV2Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month4PCV2Date" value="2024-05-15" type="string"/>
+		<Constant name="Month4PCV2Dose" value="2" type="int"/>
+		<FhirImmunizationRender name="Month4RV2" cvx="116" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month4">
+			<input name="Month4RV2Date" role="date"/>
+			<input name="Month4RV2Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month4RV2Date" value="2024-05-15" type="string"/>
+		<Constant name="Month4RV2Dose" value="2" type="int"/>
+		<FhirEncounterRender name="Month6" class="AMB" status="finished" collaborate.idRegistry="Ids" collaborate.patient="Pat">
+			<input name="Month6Date" role="date"/>
+		</FhirEncounterRender>
+		<Constant name="Month6Date" value="2024-07-15" type="string"/>
+		<FhirImmunizationRender name="Month6HepB3" cvx="08" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month6">
+			<input name="Month6HepB3Date" role="date"/>
+			<input name="Month6HepB3Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month6HepB3Date" value="2024-07-15" type="string"/>
+		<Constant name="Month6HepB3Dose" value="3" type="int"/>
+		<FhirImmunizationRender name="Month6DTaP3" cvx="20" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month6">
+			<input name="Month6DTaP3Date" role="date"/>
+			<input name="Month6DTaP3Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month6DTaP3Date" value="2024-07-15" type="string"/>
+		<Constant name="Month6DTaP3Dose" value="3" type="int"/>
+		<FhirImmunizationRender name="Month6Hib3" cvx="48" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month6">
+			<input name="Month6Hib3Date" role="date"/>
+			<input name="Month6Hib3Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month6Hib3Date" value="2024-07-15" type="string"/>
+		<Constant name="Month6Hib3Dose" value="3" type="int"/>
+		<FhirImmunizationRender name="Month6PCV3" cvx="216" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month6">
+			<input name="Month6PCV3Date" role="date"/>
+			<input name="Month6PCV3Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month6PCV3Date" value="2024-07-15" type="string"/>
+		<Constant name="Month6PCV3Dose" value="3" type="int"/>
+		<FhirImmunizationRender name="Month6RV3" cvx="116" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month6">
+			<input name="Month6RV3Date" role="date"/>
+			<input name="Month6RV3Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month6RV3Date" value="2024-07-15" type="string"/>
+		<Constant name="Month6RV3Dose" value="3" type="int"/>
+		<FhirEncounterRender name="Month12" class="AMB" status="finished" collaborate.idRegistry="Ids" collaborate.patient="Pat">
+			<input name="Month12Date" role="date"/>
+		</FhirEncounterRender>
+		<Constant name="Month12Date" value="2025-01-15" type="string"/>
+		<FhirImmunizationRender name="Month12MMR1" cvx="03" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month12">
+			<input name="Month12MMR1Date" role="date"/>
+			<input name="Month12MMR1Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month12MMR1Date" value="2025-01-15" type="string"/>
+		<Constant name="Month12MMR1Dose" value="1" type="int"/>
+		<FhirImmunizationRender name="Month12VAR1" cvx="21" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month12">
+			<input name="Month12VAR1Date" role="date"/>
+			<input name="Month12VAR1Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month12VAR1Date" value="2025-01-15" type="string"/>
+		<Constant name="Month12VAR1Dose" value="1" type="int"/>
+		<FhirImmunizationRender name="Month12HepA1" cvx="83" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month12">
+			<input name="Month12HepA1Date" role="date"/>
+			<input name="Month12HepA1Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month12HepA1Date" value="2025-01-15" type="string"/>
+		<Constant name="Month12HepA1Dose" value="1" type="int"/>
+		<FhirImmunizationRender name="Month12PCV4" cvx="216" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month12">
+			<input name="Month12PCV4Date" role="date"/>
+			<input name="Month12PCV4Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month12PCV4Date" value="2025-01-15" type="string"/>
+		<Constant name="Month12PCV4Dose" value="4" type="int"/>
+		<FhirEncounterRender name="Month15" class="AMB" status="finished" collaborate.idRegistry="Ids" collaborate.patient="Pat">
+			<input name="Month15Date" role="date"/>
+		</FhirEncounterRender>
+		<Constant name="Month15Date" value="2025-04-15" type="string"/>
+		<FhirImmunizationRender name="Month15DTaP4" cvx="20" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month15">
+			<input name="Month15DTaP4Date" role="date"/>
+			<input name="Month15DTaP4Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month15DTaP4Date" value="2025-04-15" type="string"/>
+		<Constant name="Month15DTaP4Dose" value="4" type="int"/>
+		<FhirImmunizationRender name="Month15Hib4" cvx="48" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month15">
+			<input name="Month15Hib4Date" role="date"/>
+			<input name="Month15Hib4Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month15Hib4Date" value="2025-04-15" type="string"/>
+		<Constant name="Month15Hib4Dose" value="4" type="int"/>
+		<FhirEncounterRender name="Month18" class="AMB" status="finished" collaborate.idRegistry="Ids" collaborate.patient="Pat">
+			<input name="Month18Date" role="date"/>
+		</FhirEncounterRender>
+		<Constant name="Month18Date" value="2025-07-15" type="string"/>
+		<FhirImmunizationRender name="Month18HepA2" cvx="83" cvxTable="cdc-cvx/CVX.txt"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Month18">
+			<input name="Month18HepA2Date" role="date"/>
+			<input name="Month18HepA2Dose" role="dose"/>
+		</FhirImmunizationRender>
+		<Constant name="Month18HepA2Date" value="2025-07-15" type="string"/>
+		<Constant name="Month18HepA2Dose" value="2" type="int"/>
+	</nodes>
+</dataset>

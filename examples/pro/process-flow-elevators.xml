@@ -4,7 +4,7 @@
 
   Five floors above a lobby, 3 cars, a morning peak. People arrive at the lobby (a Poisson stream whose rate ramps up to a peak and back), ride to a random floor, stay
   about 2 minutes, and ride back down. A car is a vehicle on a line: it has a capacity, a speed, a time lost at each stop and a time for each person who gets on or off.
-    positions="Lobby:0, F1:3.5, F2:7, ..."    where the stations are on the line (metres); Gate is the lobby again, where people leave (two stations at one coordinate are one stop for a car)
+    positions="Lobby:0, F1:3.5, F2:7, ..."    where the stations are on the line (meters); Gate is the lobby again, where people leave (two stations at one coordinate are one stop for a car)
     fleets="Car:3 capacity=8 speed=1.6 stop=4 load=1.2 dispatch=nearest"    3 cars of 8 people, 1.6 m/s, 4 s a stop and 1.2 s per person moved
     carry="Lobby>F1:Car; ... F1>Gate:Car"  the routing edges that a car carries: the person calls a car at the first station and arrives at the second when they get off
   A call goes to the car that can be there soonest and stays with it; a car stops at a floor for people who get off, for calls it is carrying out, and for waiting people

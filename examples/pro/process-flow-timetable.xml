@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Flights that land at the times in a timetable and share one taxi-time distribution (Pro; every number is a placeholder)
+
+  Two D35 features in one small model:
+    arrivalAt="t"   the entity input's rows are the flights, each with its own landing time t (minutes): every row is one arrival
+                    at exactly that time, with the row's columns as its attributes, and there is no arrival input. The timetable,
+                    process-flow-timetable-flights.csv (60 flights, two may land in the same minute), is read once.
+    role="service.TaxiIn, service.TaxiOut"   one Lognormal node gives the taxi time both ways: one input for several roles. It is one
+                    stream, drawn in the order of events, so the two stations get values of the same distribution.
+  A flight taxis in, turns round at one of 16 stands (wide bodies, wide=1, take longer: serviceBy), taxis out and leaves.
+  Output is one row per flight: exitTime, entity, sojourn, wait, service, visits, t, wide (minutes; t is the landing time).
+
+  To run it:        grind on samples/pro/process-flow-timetable.xml (the run ends after the last flight in the timetable has left)
+  What to look for: 60 rows; exitTime minus sojourn equals t on every row (the flight landed at its timetable time); wait is the time
+                    held for a free stand (mean about 12 minutes, 40 of the 60 flights wait, with the seed here). Change Stand:16 to
+                    Stand:12 and the mean wait rises to about 40 minutes. Without arrivalAt this needed the file read
+                    twice (gaps for the arrivals, rows for the attributes) and a second taxi-time node.
+-->
+<dataset seed="20261103" columns="exitTime, entity, sojourn, wait, service, visits, t, wide">
+  <root node="Airfield"/>
+  <nodes>
+    <FlatFile name="Timetable" file="process-flow-timetable-flights.csv" skipHeader="true" mode="sequential"/>
+    <Lognormal name="Taxi" mu="2" sigma="0.3"/>
+    <Triangular name="TurnNarrow" min="30" mode="40" max="60"/>
+    <Triangular name="TurnWide" min="60" mode="80" max="120"/>
+    <ProcessFlow name="Airfield" output="entities" attributes="t, wide" arrivalAt="t"
+                 stations="TaxiIn:inf, Stand:16, TaxiOut:inf" routing="TaxiIn&gt;Stand:1; Stand&gt;TaxiOut:1; TaxiOut&gt;exit:1"
+                 serviceBy="Stand:wide">
+      <input name="Timetable" role="entity"/>
+      <input name="Taxi" role="service.TaxiIn, service.TaxiOut"/>
+      <input name="TurnNarrow" role="service.Stand@0"/>
+      <input name="TurnWide" role="service.Stand@1"/>
+    </ProcessFlow>
+  </nodes>
+</dataset>

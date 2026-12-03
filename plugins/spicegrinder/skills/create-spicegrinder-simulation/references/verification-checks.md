@@ -20,7 +20,7 @@ Run what applies; record each check, the expected value, the measured value and 
 3. **No interruption.** A job's remaining time only counts down; it is never reset or taken away before it reaches 0.
 4. **Per-class conservation.** For each class, cumulative arrivals = cumulative starts + waiting, in every row.
 5. **Per-job waits.** From counts, rebuild the k-th arrival and k-th start of each class (first come first served within a class) to get each job's wait; check it against the reference simulator's waits, then use it for the report. Counting people-minutes in the queue and dividing by arrivals is only the Little's-law average; say which one the numbers are.
-6. **Redundant levers.** Swap two levers that are supposed to matter (physicians 3 and rooms 8 against 8 and 3). If waits are identical, one resource never binds in this model: report it as a modelling consequence, not a finding.
+6. **Redundant levers.** Swap two levers that are supposed to matter (physicians 3 and rooms 8 against 8 and 3). If waits are identical, one resource never binds in this model: report it as a modeling consequence, not a finding.
 7. **Starvation.** At high load, look at the lowest class's wait against the highest; report it if it grows without limit.
 
 ### Resource sets and vehicles in `ProcessFlow`
@@ -80,7 +80,7 @@ Strip the model down to a case with a closed form, check it, then restore the re
 
 For `ProcessFlow`, the library's own validation covers M/M/1, M/M/2, M/D/1 and an open Jackson network; reproduce the one nearest your model with your parameters in place of trusting the component.
 
-## 3. Behaviour (always, with replications)
+## 3. Behavior (always, with replications)
 
 1. **Replicate.** Run enough independent seeds (at least 30, more for tails) of the horizon the user cares about; quote each measure as a mean with an interval across replications. A single run is one trajectory.
 2. **Warm-up.** For a long-run measure, plot or tabulate a measure by block of rows and check the early blocks against the later ones; drop the rows until they agree and say how many.

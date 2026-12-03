@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Age at death for babies born in 2026, drawn from the Social Security Administration's period life table (Pro; TODO-114)
+
+  The table, ssa_period_life_table_2023.csv, is SSA's 2023 period life table as used in the 2026 Trustees Report, for the Social
+  Security area population: by sex and exact age 0 to 119, the probability of dying within one year. It is a US government work in the
+  public domain (Office of the Chief Actuary, ssa.gov/oact/STATS/table4c6.html). LifeTable draws when each person dies, given their sex
+  and current age (here 0, a birth), following the table's death probabilities year by year with deaths spread over each year of age.
+  Sex is 1 male, 0 female; 51.2 percent of births are taken to be boys.
+  Output columns: sex, age and birthYear (the input, passed through), ageAtDeath (years), yearsLeft (years, here the same as
+  ageAtDeath), deathYear (2026 plus the age at death).
+
+  A period table applies 2023's death rates at every age, so this is how long these babies would live if 2023's mortality never changed,
+  not a forecast for people born in 2026: a birth year moves only the calendar year of death. For a living person, give their current
+  age instead of 0; the draw is then conditional on having reached it.
+
+  To run it:        grind with a count of 100000 on samples/pro/life-table.xml
+  What to look for: the mean age at death follows the table's life expectancy at birth, 75.79 years for males and 81.06 for females
+                    (SSA's own figures, in the table's ex columns); with this seed 100,000 rows give 75.82 and 81.03.
+-->
+<dataset seed="20261105" columns="sex, age, birthYear, ageAtDeath, yearsLeft, deathYear">
+  <root node="Person"/>
+  <nodes>
+    <Bernoulli name="Sex" p="0.512"/>
+    <Constant name="Age" value="0" type="double"/>
+    <Constant name="BirthYear" value="2026" type="double"/>
+    <Append name="Newborn">
+      <input name="Sex"/>
+      <input name="Age"/>
+      <input name="BirthYear"/>
+    </Append>
+    <LifeTable name="Person" table="ssa_period_life_table_2023.csv">
+      <input name="Newborn"/>
+    </LifeTable>
+  </nodes>
+</dataset>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ProcessFlow: a service time that is a scheduled time plus a random extra, in one station (PRO: ProcessFlow, serviceTime, D57).
+
+  Aircraft arrive at random, on average one every 6 minutes. Each has a scheduled departure between 20 and 60 minutes after it
+  arrives (sched, drawn once per aircraft, uniform). At the gate it needs at least 35 minutes to turn round, so it is ready at the
+  later of 35 minutes and its schedule, and then it leaves after a random delay (on average 4 minutes, Exponential). Then it taxis
+  out: a plan of 11 minutes plus noise centered on 0 (Normal, sigma 3), never under 2.
+
+    serviceTime="Gate: max(35, sched) + draw; Taxi: max(2, 11 + draw)"
+
+  draw is the station's service input's draw. Under serviceTime it may be negative (the taxi noise is), and only the result must be
+  at least 0. Without serviceTime the delay would need a second station after the gate, and the noise a distribution shifted to be
+  positive.
+
+  Output (output="entities"), one row per aircraft that has left:
+    0 exitTime   1 entity   2 sojourn (time at the airport)   3 wait (0: neither station has a line)   4 service (gate plus taxi)
+    5 visits (2)   6 sched
+  Closed forms:
+    gate time  E[max(35, U(20, 60))] + 4 = 35 x 15/40 + 47.5 x 25/40 + 4 = 46.8125 minutes
+    taxi time  11 (the floor at 2 is three sigma away)
+    so the mean of column 4 (and of column 2) is 57.81 minutes.
+
+  To run it:        grind with a count of 100000 on samples/pro/process-flow-turnaround.xml
+  What to look for: the mean of column 4 near 57.81; every row's column 4 at least 35 + 2.
+-->
+<dataset columns="exitTime, entity, sojourn, wait, service, visits, sched" seed="20261113">
+  <root node="Airport"/>
+  <nodes>
+    <Exponential name="Gap" lambda="0.1666666667"/>
+    <Uniform name="Schedule" min="20" max="60"/>
+    <Exponential name="Delay" lambda="0.25"/>
+    <Normal name="TaxiNoise" mean="0" sigma="3"/>
+    <ProcessFlow name="Airport" stations="Gate:inf, Taxi:inf" entry="Gate" routing="Gate&gt;Taxi:1; Taxi&gt;exit:1"
+                 attributes="sched" output="entities"
+                 serviceTime="Gate: max(35, sched) + draw; Taxi: max(2, 11 + draw)">
+      <input name="Gap" role="arrival"/>
+      <input name="Schedule" role="entity"/>
+      <input name="Delay" role="service.Gate"/>
+      <input name="TaxiNoise" role="service.Taxi"/>
+    </ProcessFlow>
+  </nodes>
+</dataset>

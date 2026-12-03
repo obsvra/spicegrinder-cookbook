@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Three lines on one trunk: riders take whichever train comes first (Pro; every number is a placeholder)
+
+  Orange, Blue and Silver share the trunk T1 T2 T3 T4 and split onto their own branches at both ends, as Orange, Blue and Silver do through
+  downtown Washington. With choice=common on the network, a leg of a route is a ride by any line of a set (D34): a rider going from T1 to T4
+  waits on all three platforms at once and boards the first train with room, so it waits about a third of a headway, not half, and the
+  trunk's riders spread over the three lines instead of all taking the line that wins a tie.
+    network="Metro: walk=2 choice=common places=...; Orange = W1 T1 T2 T3 T4 E1 back ...; Blue = ...; Silver = ..."
+    transit="Gate>exit: Metro from=o to=d"   a rider who passes the gate rides the network from place o to place d and then leaves
+  Each line runs ${trains} trains holding ${capacity} riders. The three lines have the same cycle (29: ten hops of 2, a stop of 0.5 at the
+  eight places passed and 2.5 at the two ends), so without phase their trains would reach the trunk together; phase= starts Blue a third
+  and Silver two thirds of a headway later round the cycle, so a train comes onto the trunk every 29/9 = 3.2. A rider whose trip leaves the trunk (T1 to E1, say) has only the lines that
+  go there in its set (Orange alone); the route functions routechoices(o, d, k) and routeoption(o, d, k, j) give the set of each leg.
+  Output is the event log, 14 named columns per row: time, rider (0 for a train alone), station (the gate, or -1 on a depart row), type,
+  queue (riders waiting on that platform; a rider waiting for three lines counts on all three platforms), busy, inSystem, od, o, d,
+  vehicle (the train, or -1), load, place (0 W1, 1 W2, 2 W3, 3 T1, 4 T2, 5 T3, 6 T4, 7 E1, 8 E2) and line (0 Orange, 1 Blue, 2 Silver; -1
+  on the call row of a rider waiting for several lines). Types: 0 arrive, 3 exit, 4 call, 5 board, 6 alight, 14 depart, 15 denied.
+
+  To run it:        grind with a count of 50000 on samples/pro/process-flow-common-lines.xml (the run ends itself after the gate closes)
+  What to look for: on board rows with place 3 to 6 (the trunk), count the rows per line: the three lines share the trunk riders
+                    (about 335 Orange, 275 Blue, 215 Silver with the seed here) and the wait from call to board there is about 3.2.
+                    Change choice=common to choice=line and run again: each rider then waits for the one line of its fastest route,
+                    ties going to the first line declared, so Orange takes most trunk riders (about 480) and Silver few (about 126),
+                    and the trunk wait rises to about 4.3.
+-->
+<dataset seed="20261103" columns="time, rider, station, type, queue, busy, inSystem, od, o, d, vehicle, load, place, line">
+  <definitions>
+    <declare name="trains" value="3" type="int" min="1" max="12"/>
+    <declare name="capacity" value="120" type="int" min="1" max="2000"/>
+  </definitions>
+  <root node="Metro"/>
+  <nodes>
+    <Exponential name="Gap" lambda="2"/>
+    <Constant name="Instant" value="0"/>
+    <Categorical name="Pair" weights="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
+    <Calculate name="Rider" dimension="3" expression="let o = floor(x[0] / 8); let j = x[0] - 8 * o; y[0] = x[0]; y[1] = o; y[2] = j + (j &gt;= o)"><input name="Pair"/></Calculate>
+    <ProcessFlow name="Metro" stations="Gate:inf" routing="Gate&gt;exit:1" attributes="od, o, d" closes="600"
+                 network="Metro: walk=2 choice=common places=W1,W2,W3,T1,T2,T3,T4,E1,E2;
+                          Orange = W1 T1 T2 T3 T4 E1 back hop=2 stop=0.5 turn=2 trains=${trains} capacity=${capacity};
+                          Blue   = W3 T1 T2 T3 T4 E2 back hop=2 stop=0.5 turn=2 trains=${trains} capacity=${capacity} phase=29/(3*${trains});
+                          Silver = W2 T1 T2 T3 T4 E2 back hop=2 stop=0.5 turn=2 trains=${trains} capacity=${capacity} phase=2*29/(3*${trains})"
+                 transit="Gate&gt;exit: Metro from=o to=d">
+      <input name="Gap" role="arrival"/>
+      <input name="Rider" role="entity"/>
+      <input name="Instant" role="service.Gate"/>
+    </ProcessFlow>
+  </nodes>
+</dataset>

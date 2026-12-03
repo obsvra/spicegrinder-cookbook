@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A FHIR R4 Bundle for one clinic visit (Pro; TODO-117): a patient, the Encounter, and the vital signs taken at it, each
+  Observation pointing at the Encounter. It extends fhir-vitals-bundle.xml beside it, which explains the layering and why
+  patients and ids travel over the Collaborate channel.
+
+  FhirEncounterRender writes Encounter.class from HL7's v3 ActCode system (AMB, ambulatory), the status, the subject (the
+  bundle's patient), the period (2026-01-02 from 08:50 UTC, ending 15 to 40 minutes later, around the observations' fixed 09:00)
+  and serviceProvider, here a fixed Organization reference. The observations name the encounter through
+  collaborate.encounter, so it is rendered before them: bundle order is Pat, Visit, then the observations.
+
+  Run it with raw output, which writes the Bundle verbatim: grind with a count of 1, raw format and quiet on this file (each
+  of those is a grind option written with two leading hyphens; an XML comment cannot contain a double hyphen).
+
+  HL7, FHIR and the FHIR [FLAME DESIGN] are the registered trademarks of Health Level Seven International and their use does
+  not constitute endorsement by HL7. Effective dates of the observations are fixed parameters, never the system clock.
+-->
+<dataset columns="bundle" seed="42">
+	<root node="VisitBundle"/>
+	<nodes>
+		<FhirBundleAssembler name="VisitBundle" id="visit-1" type="collection">
+			<input name="Pat"/>
+			<input name="Visit"/>
+			<input name="HeartRateObs"/>
+			<input name="BloodPressureObs"/>
+		</FhirBundleAssembler>
+
+		<FhirIdRegistry name="Ids"/>
+
+		<FhirPatientRender name="Pat" collaborate.idRegistry="Ids">
+			<input name="Who" role="person"/>
+			<input name="DOB" role="birthDate"/>
+		</FhirPatientRender>
+
+		<PersonAssembler name="Who">
+			<input name="GenderGiven" role="genderGiven"/>
+			<input name="Surname" role="surname"/>
+		</PersonAssembler>
+
+		<Mix name="GenderGiven">
+			<input name="MaleBranch" weight="0.5"/>
+			<input name="FemaleBranch" weight="0.5"/>
+		</Mix>
+
+		<Append name="MaleBranch">
+			<input name="MaleLabel"/>
+			<input name="MaleGivenFile"/>
+		</Append>
+		<Constant name="MaleLabel" value="male" type="string"/>
+		<FlatFile name="MaleGivenFile" file="male_names.csv" mode="unweighted"/>
+
+		<Append name="FemaleBranch">
+			<input name="FemaleLabel"/>
+			<input name="FemaleGivenFile"/>
+		</Append>
+		<Constant name="FemaleLabel" value="female" type="string"/>
+		<FlatFile name="FemaleGivenFile" file="female_names.csv" mode="unweighted"/>
+
+		<FlatFile name="Surname" file="surnames.csv" mode="unweighted"/>
+
+		<Date name="DOB" minAge="18" asOf="2026-08-17">
+			<input name="BirthYear"/>
+		</Date>
+		<Uniform name="BirthYear" min="1950" max="2008"/>
+
+		<!-- The visit: an ambulatory encounter on 2026-01-02 starting at 08:50 UTC and lasting 15 to 40 minutes, at a
+		     clinic named by a fixed reference, so it spans the observations' fixed effective time, 09:00 UTC. It is
+		     rendered after Pat (bundle order), so its subject is this bundle's patient, and before the observations,
+		     which point at it through collaborate.encounter. In a model of many visits, the date and time would come
+		     from Date and Time nodes instead of constants. -->
+		<FhirEncounterRender name="Visit" class="AMB" status="finished" timezone="Z"
+			collaborate.idRegistry="Ids"
+			collaborate.patient="Pat">
+			<input name="VisitDate" role="date"/>
+			<input name="VisitTime" role="time"/>
+			<input name="VisitMinutes" role="minutes"/>
+			<input name="Clinic" role="serviceProvider"/>
+		</FhirEncounterRender>
+		<Constant name="VisitDate" value="2026-01-02" type="string"/>
+		<Constant name="VisitTime" value="08:50:00" type="string"/>
+		<Uniform name="VisitMinutes" min="15" max="40"/>
+		<Constant name="Clinic" value="Organization/clinic-1" type="string"/>
+
+		<!-- Independent marginals, not a shared MultivariateNormal draw: each Observation
+		     render pulls its own input once per bundle cycle, and a node can have only one
+		     consumer, so three separately referenced consumers of the same MVN node would each
+		     trigger their own independent 3-dim draw, not one shared draw sliced three ways.
+		     Real cross-vital correlation is what the Modeling 101 vitals showcase already
+		     demonstrates; this showcase's job is proving the FHIR render plus Collaborate pattern. -->
+		<FhirObservationRender name="HeartRateObs"
+			code="8867-4"
+			display="Heart rate"
+			unit="beats/minute"
+			unitCode="/min"
+			collaborate.idRegistry="Ids"
+			collaborate.patient="Pat"
+			collaborate.encounter="Visit">
+			<input name="HR"/>
+		</FhirObservationRender>
+		<Normal name="HR" mean="72" stddev="8"/>
+
+		<FhirBloodPressureRender name="BloodPressureObs"
+			collaborate.idRegistry="Ids"
+			collaborate.patient="Pat"
+			collaborate.encounter="Visit">
+			<input name="Sys" role="systolic"/>
+			<input name="Dia" role="diastolic"/>
+		</FhirBloodPressureRender>
+		<Normal name="Sys" mean="118" stddev="12"/>
+		<Normal name="Dia" mean="78" stddev="8"/>
+	</nodes>
+</dataset>

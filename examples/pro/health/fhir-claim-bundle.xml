@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A FHIR R4 Bundle for a prescription and its insurance claim (Pro; TODO-122): a patient, the Encounter, the MedicationRequest,
+  the pharmacy's Claim for filling it, and the insurer's ExplanationOfBenefit adjudicating that claim. It builds on
+  fhir-medication-bundle.xml beside it.
+
+  The claim bills an RxNorm drug (U.S. National Library of Medicine, RxNorm Current Prescribable Content; courtesy of the
+  National Library of Medicine, which does not endorse SpiceGrinder). No billing code set ships with SpiceGrinder (CPT is
+  licensed, and X12 claim formats are not used), so a model chooses its own product or service codes. The EOB reads the claim
+  it adjudicates over collaborate.claim, so the two always agree, and computes the eligible amount, copay and benefit from
+  the amounts the model gives. All amounts here are synthetic.
+
+  Run it with raw output, which writes the Bundle verbatim: grind with a count of 1, raw format and quiet on this file (each of
+  those is a grind option written with two leading hyphens; an XML comment cannot contain a double hyphen).
+
+  HL7, FHIR and the FHIR [FLAME DESIGN] are the registered trademarks of Health Level Seven International and their use does
+  not constitute endorsement by HL7.
+-->
+<dataset columns="bundle" seed="42">
+	<root node="ClaimBundle"/>
+	<nodes>
+		<FhirBundleAssembler name="ClaimBundle" id="claim-visit-1" type="collection">
+			<input name="Pat"/>
+			<input name="Visit"/>
+			<input name="Statin"/>
+			<input name="PharmacyClaim"/>
+			<input name="ClaimEob"/>
+		</FhirBundleAssembler>
+
+		<FhirIdRegistry name="Ids"/>
+
+		<FhirPatientRender name="Pat" collaborate.idRegistry="Ids">
+			<input name="Who" role="person"/>
+			<input name="DOB" role="birthDate"/>
+		</FhirPatientRender>
+
+		<PersonAssembler name="Who">
+			<input name="GenderGiven" role="genderGiven"/>
+			<input name="Surname" role="surname"/>
+		</PersonAssembler>
+
+		<Mix name="GenderGiven">
+			<input name="MaleBranch" weight="0.5"/>
+			<input name="FemaleBranch" weight="0.5"/>
+		</Mix>
+
+		<Append name="MaleBranch">
+			<input name="MaleLabel"/>
+			<input name="MaleGivenFile"/>
+		</Append>
+		<Constant name="MaleLabel" value="male" type="string"/>
+		<FlatFile name="MaleGivenFile" file="male_names.csv" mode="unweighted"/>
+
+		<Append name="FemaleBranch">
+			<input name="FemaleLabel"/>
+			<input name="FemaleGivenFile"/>
+		</Append>
+		<Constant name="FemaleLabel" value="female" type="string"/>
+		<FlatFile name="FemaleGivenFile" file="female_names.csv" mode="unweighted"/>
+
+		<FlatFile name="Surname" file="surnames.csv" mode="unweighted"/>
+
+		<Date name="DOB" minAge="18" asOf="2026-08-17">
+			<input name="BirthYear"/>
+		</Date>
+		<Uniform name="BirthYear" min="1950" max="2008"/>
+
+		<!-- The visit: an ambulatory encounter on 2026-01-02 starting at 08:50 UTC and lasting 15 to 40 minutes, at a
+		     clinic named by a fixed reference, so it spans the observations' fixed effective time, 09:00 UTC. It is
+		     rendered after Pat (bundle order), so its subject is this bundle's patient, and before the observations,
+		     which point at it through collaborate.encounter. In a model of many visits, the date and time would come
+		     from Date and Time nodes instead of constants. -->
+		<FhirEncounterRender name="Visit" class="AMB" status="finished" timezone="Z"
+			collaborate.idRegistry="Ids"
+			collaborate.patient="Pat">
+			<input name="VisitDate" role="date"/>
+			<input name="VisitTime" role="time"/>
+			<input name="VisitMinutes" role="minutes"/>
+			<input name="Clinic" role="serviceProvider"/>
+		</FhirEncounterRender>
+		<Constant name="VisitDate" value="2026-01-02" type="string"/>
+		<Constant name="VisitTime" value="08:50:00" type="string"/>
+		<Uniform name="VisitMinutes" min="15" max="40"/>
+		<Constant name="Clinic" value="Organization/clinic-1" type="string"/>
+
+		<!-- The prescription written at the visit, pointing at it through collaborate.encounter and at the
+		     prescriber by a fixed Practitioner reference: a fixed RxNorm drug with dosage text, a
+		     quantity of 30 and 3 refills. -->
+		<FhirMedicationRequestRender name="Statin" rxcui="617310" display="atorvastatin 20 MG Oral Tablet"
+			dosageText="Take 1 tablet by mouth once daily"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Visit">
+			<input name="RxDate1" role="date"/>
+			<input name="Prescriber1" role="requester"/>
+			<input name="Thirty" role="quantity"/>
+			<input name="Three" role="refills"/>
+		</FhirMedicationRequestRender>
+		<Constant name="RxDate1" value="2026-01-02" type="string"/>
+		<Constant name="Prescriber1" value="Practitioner/pr-1" type="string"/>
+		<Constant name="Thirty" value="30" type="int"/>
+		<Constant name="Three" value="3" type="int"/>
+		<!-- The pharmacy's claim for filling it, and the insurer's explanation of benefit. The claim bills the same
+		     RxNorm drug (productSystem is RxNorm's; no billing code set ships) at a charge drawn from 15 to 60 dollars;
+		     the EOB reads the claim over collaborate.claim and adjudicates it: 80 percent of the charge is eligible, a
+		     10 dollar copay applies, and the insurer pays the rest. All amounts are synthetic. -->
+		<FhirClaimRender name="PharmacyClaim" type="pharmacy" productSystem="http://www.nlm.nih.gov/research/umls/rxnorm"
+			productCode="617310" productDisplay="atorvastatin 20 MG Oral Tablet"
+			provider="Organization/pharmacy-1" coverage="Coverage/cov-1" insurer="Organization/payer-1"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.encounter="Visit">
+			<input name="ClaimDate" role="date"/>
+			<input name="Charge" role="charge"/>
+		</FhirClaimRender>
+		<FhirExplanationOfBenefitRender name="ClaimEob" insurer="Organization/payer-1" eligibleFraction="0.8"
+			collaborate.idRegistry="Ids" collaborate.patient="Pat" collaborate.claim="PharmacyClaim">
+			<input name="EobDate" role="date"/>
+			<input name="Copay" role="copay"/>
+		</FhirExplanationOfBenefitRender>
+		<Constant name="ClaimDate" value="2026-01-02" type="string"/>
+		<Constant name="EobDate" value="2026-01-09" type="string"/>
+		<Uniform name="Charge" min="15" max="60"/>
+		<Constant name="Copay" value="10" type="double"/>
+	</nodes>
+</dataset>

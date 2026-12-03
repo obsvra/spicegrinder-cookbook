@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Infant weights drawn from the CDC growth charts (Pro; TODO-115)
+
+  Source: CDC. The chart, cdc-growth-charts/wtageinf.csv, is CDC's weight-for-age LMS file for birth to 36 months, unchanged
+  (2000 CDC Growth Charts for the United States, National Center for Health Statistics). It is otherwise available on CDC's website for
+  no charge (www.cdc.gov/growthcharts/cdc-data-files.htm); its use here does not imply endorsement by CDC, HHS or the United States
+  Government. See cdc-growth-charts/README.txt for the full notice and the other seven charts (stature, BMI, length, head
+  circumference, weight-for-length and weight-for-stature).
+
+  Each row is a child of a random sex (1 male, 0 female; 51.2 percent boys) and age in months (uniform from birth to 36 months).
+  GrowthChart draws a z-score and turns it into a weight with CDC's LMS formula at that age, so the weights follow the chart.
+  Output columns: sex, ageMonths, weightKg, z (the z-score drawn), percentile (0 to 100).
+  To keep one child on the same percentile over several visits, draw z once per child and give it to GrowthChart as a third input
+  column instead of letting it draw one.
+
+  To run it:        grind with a count of 100000 on samples/pro/growth-chart.xml
+  What to look for: half the children weigh less than the chart's median for their age and sex, and the percentile column is
+                    uniform from 0 to 100; with this seed 100,000 rows put 50.1 percent below the 50th percentile and 10.0 percent
+                    below the 10th. The 5th percentile of the 1,380 boys aged 9 months (9.0 to 9.99) is 7.88 kg, near CDC's own worked
+                    example for a 9-month-old boy, 7.90 kg.
+-->
+<dataset seed="20261105" columns="sex, ageMonths, weightKg, z, percentile">
+  <root node="Child"/>
+  <nodes>
+    <Bernoulli name="Sex" p="0.512"/>
+    <Uniform name="Age" min="0" max="36"/>
+    <Append name="SexAndAge">
+      <input name="Sex"/>
+      <input name="Age"/>
+    </Append>
+    <GrowthChart name="Child" chart="cdc-growth-charts/wtageinf.csv">
+      <input name="SexAndAge"/>
+    </GrowthChart>
+  </nodes>
+</dataset>

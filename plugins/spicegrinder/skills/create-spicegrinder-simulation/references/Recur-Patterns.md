@@ -17,6 +17,8 @@ Each model feeds `Recur` one row per customer: the time since the previous arriv
 
 Customers are numbered 1, 2, 3 in order of arrival. Write A for a customer's arrival time and S for its service time, and use the subscript n for the current customer and n-1 for the one before. Each arrival time is the previous one plus the time since the previous arrival: A(n) = A(n-1) + the new interarrival draw.
 
+The letters here are for the arithmetic only. In an expression, `S` cannot be a `let` name: names are compared without regard to case, and `x`, `s`, `y`, `pi`, `let` and every function name are reserved (the full list is under `Recur` in the [Component-Library-Reference.md](Component-Library-Reference.md)). Write `let service = x[1]`, not `let S = x[1]`.
+
 ## ONE SERVER (fifo-queue.xml)
 
 A customer starts service when it has arrived and the server has finished the previous customer, so
@@ -84,6 +86,10 @@ The tandem line's theory is Burke's theorem: the departures of a stable M/M/1 qu
 * Service times are drawn independently of each other and of the arrivals. Consecutive output rows are not independent, since each wait depends on the customers before it, so treat a run as one trajectory (see `Recur`'s note on `--count` and seeds).
 
 A system that needs any of these is a case for a discrete-event model, not a recursion.
+
+## NAMED STATE AND TABLES (recur-named-battery.xml)
+
+A `Recur` with many state columns is easier to read and to change with names: `state="soc=0, cost=0, grid=0"` instead of `initial="0, 0, 0"`, assignments such as `soc = min(max(soc + charge, 0), cap)` instead of `y[0] = min(max(s[0] + x[0], 0), cap)`, and `inputs="solar, demand, month, hour"` for the input's columns. A name on the right-hand side is the previous state, as `s[i]` is, so nothing about the meaning changes: the same program written positionally gives the same rows (run 21's 26-column grid model, rewritten this way by `gen_d40.py`, gives identical output). A month-by-hour profile or tariff is a table, `tables="Tariff: rows=1..12 cols=0..23 values=..."` read as `Tariff(month, hour)`, or a CSV file with the keys in its first row and column, instead of a `choose` over 288 values. `samples/simulation/recur-named-battery.xml` is a home battery under a month-by-hour tariff written this way.
 
 ## SEE ALSO
 

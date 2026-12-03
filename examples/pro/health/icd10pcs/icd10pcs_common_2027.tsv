@@ -1,0 +1,45 @@
+# 40 ICD-10-PCS codes valid for FY2027 and their long descriptions, unchanged (code<TAB>description).
+# Source: CMS. Centers for Medicare & Medicaid Services, ICD-10-PCS FY2027 codes file (https://www.cms.gov/medicare/coding-billing/icd-10-codes),
+# available on CMS's website for no charge. Its use does not imply endorsement by CMS, HHS or the U.S. Government.
+# Built by build_icd10pcs_table.py (python3 build_icd10pcs_table.py --help).
+code	description
+0SRC0J9	Replacement of Right Knee Joint with Synthetic Substitute, Cemented, Open Approach
+0SRD0J9	Replacement of Left Knee Joint with Synthetic Substitute, Cemented, Open Approach
+0SR9019	Replacement of Right Hip Joint with Metal Synthetic Substitute, Cemented, Open Approach
+0SRB019	Replacement of Left Hip Joint with Metal Synthetic Substitute, Cemented, Open Approach
+10E0XZZ	Delivery of Products of Conception, External Approach
+10D00Z1	Extraction of Products of Conception, Low, Open Approach
+0DTJ4ZZ	Resection of Appendix, Percutaneous Endoscopic Approach
+0FT44ZZ	Resection of Gallbladder, Percutaneous Endoscopic Approach
+5A1955Z	Respiratory Ventilation, Greater than 96 Consecutive Hours
+5A1945Z	Respiratory Ventilation, 24-96 Consecutive Hours
+30233N1	Transfusion of Nonautologous Red Blood Cells into Peripheral Vein, Percutaneous Approach
+02703ZZ	Dilation of Coronary Artery, One Artery, Percutaneous Approach
+027034Z	Dilation of Coronary Artery, One Artery with Drug-eluting Intraluminal Device, Percutaneous Approach
+4A023N7	Measurement of Cardiac Sampling and Pressure, Left Heart, Percutaneous Approach
+0BH17EZ	Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening
+0UT90ZZ	Resection of Uterus, Open Approach
+0T9B70Z	Drainage of Bladder with Drainage Device, Via Natural or Artificial Opening
+0HQ9XZZ	Repair Perineum Skin, External Approach
+3E0234Z	Introduction of Serum, Toxoid and Vaccine into Muscle, Percutaneous Approach
+0DJ08ZZ	Inspection of Upper Intestinal Tract, Via Natural or Artificial Opening Endoscopic
+0DJD8ZZ	Inspection of Lower Intestinal Tract, Via Natural or Artificial Opening Endoscopic
+0FBG0ZX	Excision of Pancreas, Open Approach, Diagnostic
+0Q890ZZ	Division of Left Femoral Shaft, Open Approach
+0QS606Z	Reposition Right Upper Femur with Intramedullary Internal Fixation Device, Open Approach
+0SG00AJ	Fusion of Lumbar Vertebral Joint with Interbody Fusion Device, Posterior Approach, Anterior Column, Open Approach
+0RG10A0	Fusion of Cervical Vertebral Joint with Interbody Fusion Device, Anterior Approach, Anterior Column, Open Approach
+0DTN4ZZ	Resection of Sigmoid Colon, Percutaneous Endoscopic Approach
+0WQF0ZZ	Repair Abdominal Wall, Open Approach
+0YQ50ZZ	Repair Right Inguinal Region, Open Approach
+0JH60XZ	Insertion of Tunneled Vascular Access Device into Chest Subcutaneous Tissue and Fascia, Open Approach
+02HV33Z	Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach
+5A09357	Assistance with Respiratory Ventilation, Less than 24 Consecutive Hours, Continuous Positive Airway Pressure
+0B110F4	Bypass Trachea to Cutaneous with Tracheostomy Device, Open Approach
+3E013GC	Introduction of Other Therapeutic Substance into Subcutaneous Tissue, Percutaneous Approach
+8E0W4CZ	Robotic Assisted Procedure of Trunk Region, Percutaneous Endoscopic Approach
+0VTT0ZZ	Resection of Prepuce, Open Approach
+0D160ZA	Bypass Stomach to Jejunum, Open Approach
+0CTJ0ZZ	Resection of Minor Salivary Gland, Open Approach
+07B70ZX	Excision of Thorax Lymphatic, Open Approach, Diagnostic
+0HBT0ZZ	Excision of Right Breast, Open Approach
