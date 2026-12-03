@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Card payments whose amount and risk score drift with the hour of day (TODO-128 C1)
+
+  ConditionalNormal takes the hour (Uniform over the day, an upstream column) and draws the log of the amount and a risk score from
+  a multivariate normal conditioned on it: later hours bring larger amounts and higher scores, and the spread around those levels
+  is what the hour doesn't explain. The covariance is over hour, log-amount and score together (hour first). A Calculate then turns
+  the log-amount into dollars. A Copula can't do this: its columns are drawn together, none given. The numbers are illustrative.
+
+  To run it:        grind with a count of 100000 on samples/financial/card-amounts-by-hour.xml
+  What to look for: hour is uniform from 0 to 24; the log-amount's mean rises by 0.05 an hour (2.4 / 48 from the covariance) from
+                    about 2.6 at midnight to 3.8 at the end of the day; the score's correlation with the hour is about 0.35.
+-->
+<dataset seed="20261106" columns="hour, amount, score">
+	<root node="Payment"/>
+	<nodes>
+		<ConditionalNormal name="Drift" means="12, 3.2, 0.1" covariance="48, 2.4, 1.2; 2.4, 1.96, 0.15; 1.2, 0.15, 0.25">
+			<input name="Hour"/>
+		</ConditionalNormal>
+		<Uniform name="Hour" min="0" max="24"/>
+		<Calculate name="Payment" expression="y[0] = x[0]; y[1] = exp(x[1]); y[2] = x[2]">
+			<input name="Drift"/>
+		</Calculate>
+	</nodes>
+</dataset>

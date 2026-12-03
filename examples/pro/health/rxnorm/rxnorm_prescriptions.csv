@@ -1,0 +1,67 @@
+# 60 RxNorm SCD drugs, each with its RxCUI and its name exactly as NLM publishes them.
+# Source: U.S. National Library of Medicine, RxNorm Current Prescribable Content, release of 2026-11-02
+# (https://www.nlm.nih.gov/research/umls/rxnorm/docs/prescribe.html), public domain, no license required.
+# Courtesy of the National Library of Medicine. NLM does not endorse SpiceGrinder or any product built with it.
+# This table is dated: it reflects the 2026-11-02 release and may not reflect the most current data available from NLM.
+# Rebuild or extend it with build_rxnorm_table.py (python3 build_rxnorm_table.py --help).
+rxcui,name
+617310,atorvastatin 20 MG Oral Tablet
+617311,atorvastatin 40 MG Oral Tablet
+966221,levothyroxine sodium 0.05 MG Oral Tablet
+892246,levothyroxine sodium 0.1 MG Oral Tablet
+314076,lisinopril 10 MG Oral Tablet
+314077,lisinopril 20 MG Oral Tablet
+861007,metformin hydrochloride 500 MG Oral Tablet
+861004,metformin hydrochloride 1000 MG Oral Tablet
+197361,amlodipine 5 MG Oral Tablet
+308135,amlodipine 10 MG Oral Tablet
+866427,24 HR metoprolol succinate 25 MG Extended Release Oral Tablet
+866924,metoprolol tartrate 25 MG Oral Tablet
+198051,omeprazole 20 MG Delayed Release Oral Capsule
+200329,omeprazole 40 MG Delayed Release Oral Capsule
+312961,simvastatin 20 MG Oral Tablet
+198211,simvastatin 40 MG Oral Tablet
+979492,losartan potassium 50 MG Oral Tablet
+979480,losartan potassium 100 MG Oral Tablet
+310431,gabapentin 300 MG Oral Capsule
+310798,hydrochlorothiazide 25 MG Oral Tablet
+312941,sertraline 50 MG Oral Tablet
+312938,sertraline 100 MG Oral Tablet
+859747,rosuvastatin calcium 10 MG Oral Tablet
+859751,rosuvastatin calcium 20 MG Oral Tablet
+200224,montelukast 10 MG Oral Tablet
+349332,escitalopram 10 MG Oral Tablet
+314200,pantoprazole 40 MG Delayed Release Oral Tablet
+310429,furosemide 20 MG Oral Tablet
+313988,furosemide 40 MG Oral Tablet
+1797907,fluticasone propionate 0.05 MG/ACTUAT Metered Dose Nasal Spray
+993541,24 HR bupropion hydrochloride 150 MG Extended Release Oral Tablet
+856377,trazodone hydrochloride 50 MG Oral Tablet
+863669,tamsulosin hydrochloride 0.4 MG Oral Capsule
+904475,pravastatin sodium 40 MG Oral Tablet
+200031,carvedilol 6.25 MG Oral Tablet
+152695,meloxicam 15 MG Oral Tablet
+309362,clopidogrel 75 MG Oral Tablet
+198145,prednisone 10 MG Oral Tablet
+312615,prednisone 20 MG Oral Tablet
+200371,citalopram 20 MG Oral Tablet
+308191,amoxicillin 500 MG Oral Capsule
+562508,amoxicillin 875 MG / clavulanate 125 MG Oral Tablet
+308460,azithromycin 250 MG Oral Tablet
+309114,cephalexin 500 MG Oral Capsule
+1649988,doxycycline hyclate 100 MG Oral Capsule
+309309,ciprofloxacin 500 MG Oral Tablet
+310490,glipizide 5 MG Oral Tablet
+197319,allopurinol 100 MG Oral Tablet
+197320,allopurinol 300 MG Oral Tablet
+313585,24 HR venlafaxine 75 MG Extended Release Oral Capsule
+310385,fluoxetine 20 MG Oral Capsule
+596934,duloxetine 60 MG Delayed Release Oral Capsule
+313096,spironolactone 25 MG Oral Tablet
+855332,warfarin sodium 5 MG Oral Tablet
+1364445,apixaban 5 MG Oral Tablet
+828348,cyclobenzaprine hydrochloride 10 MG Oral Tablet
+197807,ibuprofen 800 MG Oral Tablet
+310273,famotidine 20 MG Oral Tablet
+311372,loratadine 10 MG Oral Tablet
+1014678,cetirizine hydrochloride 10 MG Oral Tablet

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Households: a child's checkup waits while anyone in the household is sick (Pro; every number is a placeholder)
+
+  TODO-111 (D38) groups in one small model; the clock is in days.
+    People arrive one a day, in households of three: two adults (role 0 and 1), then a child (role 2). The entity input gives each
+    person a household id hh = floor(n / 3) and a role = n mod 3 (n = 0, 1, 2, ...); a real model would read them from a population file.
+    groups="Household: key=hh, state=hhSick=0"   people with the same hh share hhSick; Household_arrived and Household_inside count members.
+    sets="Sick@arrive: hhSick = hhSick + 1; Sick: hhSick = hhSick - 1"   an adult who falls ill (30 percent) raises the household's count
+                    for the length of the illness (Gamma, mean 5 days), and every member sees it at once.
+    guards="Wait: hhSick == 0"   the child's checkup waits until no one in its household is sick; the guard is checked again whenever a
+                    housemate's sets change hhSick, so the child goes the moment its parent recovers.
+  Output is one row per person: exitTime, entity, sojourn, wait, service, visits, hh, role, hhSick, Household_arrived, Household_inside
+  (the group columns as the person saw them when it left).
+
+  To run it:        grind with a count of 30000 on samples/pro/process-flow-households.xml
+  What to look for: adults (role 0, 1) who were not ill leave at once; ill ones leave after their illness. A child (role 2) leaves after its
+                    half-day checkup, sojourn 0.5, unless a parent was still ill when the child arrived: then its sojourn is the rest of
+                    that illness plus 0.5. With this seed about 46 percent of children wait, 4.35 days on average when they do (10,000 children), and every child leaves with hhSick 0.
+-->
+<dataset seed="20261105" columns="exitTime, entity, sojourn, wait, service, visits, hh, role, hhSick, Household_arrived, Household_inside">
+  <root node="Town"/>
+  <nodes>
+    <Constant name="Gap" value="1"/>
+    <Sequence name="N" start="0" step="1"/>
+    <Calculate name="Person" dimension="2" expression="y[0] = floor(x[0] / 3); y[1] = x[0] - 3 * floor(x[0] / 3)">
+      <input name="N"/>
+    </Calculate>
+    <Constant name="Instant" value="0"/>
+    <Gamma name="Illness" shape="2" scale="2.5"/>
+    <Constant name="CheckupTime" value="0.5"/>
+    <ProcessFlow name="Town" output="entities" stations="Home:inf, Sick:inf, Wait:inf, Checkup:inf" attributes="hh, role"
+                 groups="Household: key=hh, state=hhSick=0"
+                 routing="Home[role &lt; 2]&gt;Sick:0.3, Home[role &lt; 2]&gt;exit:0.7; Home&gt;Wait:1; Wait&gt;Checkup:1"
+                 sets="Sick@arrive: hhSick = hhSick + 1; Sick: hhSick = hhSick - 1" guards="Wait: hhSick == 0">
+      <input name="Gap" role="arrival"/>
+      <input name="Person" role="entity"/>
+      <input name="Instant" role="service.Home"/>
+      <input name="Illness" role="service.Sick"/>
+      <input name="CheckupTime" role="service.Checkup"/>
+    </ProcessFlow>
+  </nodes>
+</dataset>

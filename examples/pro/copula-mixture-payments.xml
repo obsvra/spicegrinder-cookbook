@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Card payments as a mixture of regimes (TODO-128 C2, D53)
+
+  CopulaMixture reads copula-mixture-payments-parts.csv, which the fit-model-to-sample skill's fit_copula_mixture.py
+  wrote from 40,000 synthetic card payments (generated for this sample, no real data) in three regimes: small daytime
+  payments near home, with more items the more is spent; larger night-time payments further away; and large payments
+  far from home. Each row picks one of the file's 5 parts by its weight, then draws that part's Gaussian copula: hour,
+  amount, distance and a whole number of items, each through the part's own quantile table.
+
+  A single Copula has one correlation for everything, so it mixes the regimes: night-time grocery baskets, distant
+  small payments. The mixture keeps them apart. On this sample a random forest tells a single copula's rows from the
+  real ones far more easily than the mixture's (D53, implementation notes).
+
+  part="true" adds the part index as a last column, for checking which regime a row came from.
+-->
+<dataset seed="20261106" columns="hour, amount, distance_km, items, part">
+	<root node="Payment"/>
+	<nodes>
+		<CopulaMixture name="Payment" file="copula-mixture-payments-parts.csv" part="true"/>
+	</nodes>
+</dataset>

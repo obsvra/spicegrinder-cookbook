@@ -33,7 +33,7 @@ Ask in this order, stopping when the answers stop changing the design. Give each
 
 **B. Structure (each answer can change the component)**
 - *Time:* is it natural to think in steps of fixed length (days, months) or in individual events (a customer arrives, a job finishes)? *Default: steps for stock and cash systems, events for queueing systems.*
-- *Queues:* is service first come first served? Can anyone be served ahead of others (priority by a class), interrupted, or skipped? *Priority by a class is in `ProcessFlow` (no interruption, no ageing); interruption, ageing and skipping are outside it: say so and offer options.*
+- *Queues:* is service first come first served? Can anyone be served ahead of others (priority by a class or waiting time), interrupted, or skipped? *Priority by a class or by an expression of wait time (aging) is in `ProcessFlow` (no interruption); preemption/interruption and skipping are outside it: say so and offer options.*
 - *Stocks (a battery, a tank, a buffer, cash):* the capacity and the flow limits in and out, losses on the way in and out, what "empty" and "full" mean (a threshold, and whether to count the hours or the energy), what happens to a surplus or a shortfall (curtail, export, buy, lose a sale), the time step against the fastest flow, and what the user will vary. Ask which measure decides, since some (hours empty) do not improve as a lever improves.
 - *Perishable or ordered stock:* is the reorder trigger on-hand stock or on-hand plus on-order (inventory position)? When in the day are orders placed, delivered and sold against each other? How is shelf life counted (days since receipt, or since production; can a shipment arrive partly spoiled)? Is a short shipment known when the order is placed? What does the total cost include (holding, ordering, expiry, lost sale)? State back that the trigger reading can matter more than the levers.
 - *Populations and other counts of individuals:* is it right to track individuals, or is a rate on an aggregate enough? Is there an absorbing state (extinction, ruin) and is the answer a probability (which needs many replications)? What happens first in a step (deaths, events, births, the cap), since the order changes the result?
@@ -49,7 +49,7 @@ Ask in this order, stopping when the answers stop changing the design. Give each
 - *Feedback:* does the system's own state change what arrives or what it costs (price follows stock, demand follows price, a long queue puts people off)?
 - *Shared things:* do several parts draw on the same stock, cash or capacity? How is a shortfall shared out?
 - *Shortfall:* when demand cannot be met, is it lost, backordered, or served late?
-- *Priority:* if some customers go first, do waiting low-priority customers ever move up (ageing), and can a job already in progress be interrupted? *Default: strict priority, first come first served within a class, no ageing, no interruption; say that low classes can starve under load.*
+- *Priority:* if some customers go first, do waiting low-priority customers ever move up (aging), and can a job already in progress be interrupted? *Default: strict priority, first come first served within a class, no aging, no interruption; say that low classes can starve under load.*
 - *Step:* if the model runs on a time step, how fine must it be against the shortest service time? *Default: about a fiftieth of the typical service time; the step is a stated simplification.*
 
 **C. Inputs**
@@ -65,7 +65,7 @@ Ask in this order, stopping when the answers stop changing the design. Give each
 
 Say what it decides, give a default, make "yes, the default" a one-word answer:
 
-> **Do customers ever leave the line before being served?** If they can, the model has to count them as lost and a queueing-network component no longer applies as is. *Default: no one leaves (stated as a simplification).*
+> **Can an urgent arrival interrupt a service already in progress?** If it can, the model needs preemption and `ProcessFlow` no longer applies as is (we would switch to a time-step slot model or a custom component). *Default: no interruption — urgent arrivals go to the front of the queue once a server frees (stated as a simplification).*
 
 ## What to do with "I don't know"
 

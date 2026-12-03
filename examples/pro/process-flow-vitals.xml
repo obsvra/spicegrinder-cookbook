@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A clinic that weighs its patients at every visit and sends those with a BMI of 30 or more to a dietitian (Pro; every number is a placeholder)
+
+  The TODO-109 (D36) values on events in one small model; the clock is in minutes.
+    attributes="height, baseWeight"   each patient's height (cm) and usual weight (kg), drawn once at the first arrival.
+    values="Vitals: dw, weight = baseWeight + dw, bmi = weight / (height * height / 10000)"   at each visit's finish at Vitals: dw is drawn
+                    (role value.Vitals.dw, a Normal around 0, so it can be negative), weight and BMI are computed from it and the attributes.
+                    They are columns of the Vitals finish row and NaN on every other row.
+    sets="Vitals: visits = visits + 1, lastBmi = bmi"   the sets run after the values, so the state keeps the last BMI and a visit count.
+    routing="Vitals[bmi >= 30]>Dietitian:1; Vitals>Doctor:1; ..."   the routing out of Vitals reads the BMI just taken.
+  After the doctor, 30 percent come back for a second visit two hours later on average (Away), and are weighed again with a new dw.
+  Output columns, events: time, entity, station (0 Vitals, 1 Dietitian, 2 Doctor, 3 Away), type, queue, busy, inSystem, height, baseWeight,
+  visits, lastBmi, dw, weight, bmi.
+
+  To run it:        grind with a count of 20000 on samples/pro/process-flow-vitals.xml
+  What to look for: dw, weight and bmi are numbers only on the finish rows of station 0 (type 2) and NaN elsewhere; lastBmi equals bmi on those
+                    rows and keeps it afterwards; every patient who arrives at the Dietitian (station 1) had a BMI of 30 or more on the row
+                    before. With this seed about 34 percent of the visits go to the dietitian. Per-entity streams (the default once a node
+                    uses values) key each dw to the patient and the visit, so changing the share who come back moves no first-visit weight.
+-->
+<dataset seed="20261105" columns="time, entity, station, type, queue, busy, inSystem, height, baseWeight, visits, lastBmi, dw, weight, bmi">
+  <root node="Clinic"/>
+  <nodes>
+    <Exponential name="Gap" lambda="0.0666666666666667"/>
+    <Normal name="Height" mean="170" sigma="9"/>
+    <Normal name="BaseWeight" mean="80" sigma="14"/>
+    <Append name="Patient">
+      <input name="Height"/>
+      <input name="BaseWeight"/>
+    </Append>
+    <Normal name="Dw" mean="0" sigma="1.5"/>
+    <Gamma name="VitalsTime" shape="4" scale="1.25"/>
+    <Gamma name="DietTime" shape="4" scale="5"/>
+    <Gamma name="DoctorTime" shape="4" scale="3.75"/>
+    <Exponential name="AwayTime" lambda="0.008333333333333333"/>
+    <ProcessFlow name="Clinic" stations="Vitals:2, Dietitian:1, Doctor:2, Away:inf" attributes="height, baseWeight"
+                 state="visits=0, lastBmi=0"
+                 values="Vitals: dw, weight = baseWeight + dw, bmi = weight / (height * height / 10000)"
+                 sets="Vitals: visits = visits + 1, lastBmi = bmi"
+                 routing="Vitals[bmi &gt;= 30]&gt;Dietitian:1; Vitals&gt;Doctor:1; Dietitian&gt;Doctor:1; Doctor&gt;Away:0.3, Doctor&gt;exit:0.7; Away&gt;Vitals:1">
+      <input name="Gap" role="arrival"/>
+      <input name="Patient" role="entity"/>
+      <input name="Dw" role="value.Vitals.dw"/>
+      <input name="VitalsTime" role="service.Vitals"/>
+      <input name="DietTime" role="service.Dietitian"/>
+      <input name="DoctorTime" role="service.Doctor"/>
+      <input name="AwayTime" role="service.Away"/>
+    </ProcessFlow>
+  </nodes>
+</dataset>

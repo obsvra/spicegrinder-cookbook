@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Card payments with a realistic amount distribution and a count that moves with it (TODO-128 C3)
+
+  QuantileTable gives the payment amount from a quantile table, interpolated linearly: half the payments are under 21 dollars,
+  one in ten over 110, and the largest 2,500, a long right tail no textbook distribution fits well. A Gaussian Copula ties it to
+  the number of items in the basket (Poisson, mean 3) with correlation 0.55, so big baskets cost more, while each column keeps
+  exactly its own distribution. With Empirical as the marginal the amounts could only take the listed values; QuantileTable
+  fills in between them. The numbers are illustrative, not from any real card data.
+
+  Fitting your own column: take its quantiles at every 1 to 10 percent, including the minimum (p 0) and maximum (p 1), and give
+  them as p:x pairs; or pass a small sample as sample= and its sorted values become the table.
+
+  To run it:        grind with a count of 100000 on samples/financial/card-amounts-quantile-copula.xml
+  What to look for: the amount's median is 21 and its 90th percentile 110 (the table's own points); the amount and the item count
+                    are correlated (Spearman about 0.5).
+-->
+<dataset seed="20261106" columns="amount, items">
+	<root node="Payment"/>
+	<nodes>
+		<Copula name="Payment" correlation="1, 0.55; 0.55, 1">
+			<input name="Amount"/>
+			<input name="Items"/>
+		</Copula>
+		<QuantileTable name="Amount" quantiles="0:1, 0.1:4.5, 0.25:9, 0.5:21, 0.75:48, 0.9:110, 0.99:420, 1:2500"/>
+		<Poisson name="Items" lambda="3"/>
+	</nodes>
+</dataset>

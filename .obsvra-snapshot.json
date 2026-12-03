@@ -34,6 +34,14 @@
       "sha256": "71b524946038ea81820c2597d0ff7ebdf29d57293eb9834f543a22805f17625d"
     },
     {
+      "path": "examples/financial/card-amounts-by-hour.xml",
+      "sha256": "145719d445f45cc7f1e4ef74d8ce8d0aea8f5b91f4f6fd1e83b2b569cb5057cb"
+    },
+    {
+      "path": "examples/financial/card-amounts-quantile-copula.xml",
+      "sha256": "e0fc2a748dc81da123264f61acf91c4d2c3ff109f5d69fb3d880de6d1ac2a18c"
+    },
+    {
       "path": "examples/financial/claims-frequency-severity.csv",
       "sha256": "4e47a36cd2d11228e2acd87e0c7ae8a95129d961b1c368a8ff1e07a67b62c46f"
     },
@@ -91,7 +99,7 @@
     },
     {
       "path": "examples/pro/README.md",
-      "sha256": "e3d33e157317b36967c4056fcb041f81b8501f085364441a7bcbc1bd866f01d2"
+      "sha256": "21d841132c39146321e6606d053223caee4afb11506a20394f436e4c50c4af71"
     },
     {
       "path": "examples/pro/address-ca.csv",
@@ -130,6 +138,10 @@
       "sha256": "36d497c027bb3699b7229e638bedfaa8eebdc7efe7dd03bfad90c7aca1521ec8"
     },
     {
+      "path": "examples/pro/build_demographics.py",
+      "sha256": "76d1166503d5c1e32fa1d5959bf81328c1ea4a2706a2b40da465a95f41ba3eea"
+    },
+    {
       "path": "examples/pro/business-day.csv",
       "sha256": "4cbf0b6587eedd192d83e579e6e7b129d96f5d5d1f2ba49505278bd37418a931"
     },
@@ -140,6 +152,42 @@
     {
       "path": "examples/pro/business_suffixes.csv",
       "sha256": "98b785d962a8fc9a3e1d6b14a0e4d738c6620d71e895a291ca5a393274458065"
+    },
+    {
+      "path": "examples/pro/cdc-growth-charts/README.txt",
+      "sha256": "0cafc293aff43c2648cb4286dfca27c55bb1d41ee00a893754ae6271371d127e"
+    },
+    {
+      "path": "examples/pro/cdc-growth-charts/bmiagerev.csv",
+      "sha256": "cbeea0e8d500ee15c652f3fdc45bcd02cb9c15d4d1e86f4d8048bbfea8d166e5"
+    },
+    {
+      "path": "examples/pro/cdc-growth-charts/hcageinf.csv",
+      "sha256": "bf7e2d7af8fdb336f0b159e480414842136da960ea6a730b7e73d1060b4549e9"
+    },
+    {
+      "path": "examples/pro/cdc-growth-charts/lenageinf.csv",
+      "sha256": "a334b86bc0ecde80d12cdc172dde17b4390ca53ac372b26dd0d72d8502ac2687"
+    },
+    {
+      "path": "examples/pro/cdc-growth-charts/statage.csv",
+      "sha256": "45130d2a9d7c50c54a47e7ba626b66c61d4554bc2d901198cedd9419a53f7251"
+    },
+    {
+      "path": "examples/pro/cdc-growth-charts/wtage.csv",
+      "sha256": "3406c9d125bcb69c062a9e84eb8c0209bfe9346542bdc1d308643750dcc241b7"
+    },
+    {
+      "path": "examples/pro/cdc-growth-charts/wtageinf.csv",
+      "sha256": "73221dd4de82eb9a70c1e6dd45c9b9e285fa1a3d7fff4971c3b85c1be6e5feed"
+    },
+    {
+      "path": "examples/pro/cdc-growth-charts/wtleninf.csv",
+      "sha256": "3dd616c8d11ad8ad5470929477609e6fc44cb2e5f7b95494061e1413a0034249"
+    },
+    {
+      "path": "examples/pro/cdc-growth-charts/wtstat.csv",
+      "sha256": "0f75b6ef7ac725c311bd3ff9d50c5b3b415b7faa00c99126b04f4f9a1c773db3"
     },
     {
       "path": "examples/pro/city_province_postal_ca.csv",
@@ -172,6 +220,14 @@
     {
       "path": "examples/pro/const-lib.xml",
       "sha256": "f94aae7adc160400e60f34a7e8ab3a411f488bd9b645eecf56cf6c83a4449db6"
+    },
+    {
+      "path": "examples/pro/copula-mixture-payments-parts.csv",
+      "sha256": "ad21cd88a75f1b3937d7e764f390604da8aaf3f34ef355092610838601b2cf97"
+    },
+    {
+      "path": "examples/pro/copula-mixture-payments.xml",
+      "sha256": "0d7f1a6bcff77bd1aa16374d321b76f496c765fb389fcb34a6e19efb8af32136"
     },
     {
       "path": "examples/pro/creditcard.csv",
@@ -208,6 +264,14 @@
     {
       "path": "examples/pro/declare-lib.xml",
       "sha256": "49f27b163c53613def4b3ea13bce5c8e964a3430db2856bda07e0030c0eb06b9"
+    },
+    {
+      "path": "examples/pro/demographics-ma.xml",
+      "sha256": "2b7679dbcc46b0dd43987080cbe91e50886fe9f7fb48718e3d9e78ba61c10882"
+    },
+    {
+      "path": "examples/pro/demographics_ma_towns.csv",
+      "sha256": "d35a67ec982ab9b4de66cae66311fa1d330d4b4c27de173aefbf595f18ce676f"
     },
     {
       "path": "examples/pro/dnd-ability-scores-import.csv",
@@ -326,6 +390,18 @@
       "sha256": "bff6297ba3ceeca26dbd890a977eb5355865aa8ae35f9a1851efb4c3ee561ca6"
     },
     {
+      "path": "examples/pro/growth-chart.xml",
+      "sha256": "7b9906ed10f750346c676ff848d3b6858c8840bd2feed7c345a995c36fb461d1"
+    },
+    {
+      "path": "examples/pro/health/cdc-cvx/CVX.txt",
+      "sha256": "efd2a6770f0f648ce76e10ac2889602b2ea8fa8ca4b63deb33ca883e7d0d7413"
+    },
+    {
+      "path": "examples/pro/health/cdc-cvx/README.txt",
+      "sha256": "e96e6eb199676028bcefecfd61a63dd49b9ae6e14e469eb0af5c3a6502ff3137"
+    },
+    {
       "path": "examples/pro/health/claims-from-synthea.csv",
       "sha256": "3a1c706754d2542b89e489e4c574d8b715ee21bc50082f36846387ff8f53bbd8"
     },
@@ -346,12 +422,84 @@
       "sha256": "2d2a0cb9b395ccb488002442df121a883ec902c28dff0b525a337ea3bbf50ec3"
     },
     {
+      "path": "examples/pro/health/fhir-claim-bundle.json",
+      "sha256": "fc1e52d4ce17d153ceb845980472c0cf7d09f069ce17d06e8a4c086124fcb8ce"
+    },
+    {
+      "path": "examples/pro/health/fhir-claim-bundle.xml",
+      "sha256": "e9cd88a1998576e5b4da516282ee698c8462324ee4c97811915396353b32236e"
+    },
+    {
+      "path": "examples/pro/health/fhir-condition-bundle.json",
+      "sha256": "15ac3b91ae1d99826dc539655f87f4748b5098512d82023cd7e8afcd6b9e08b0"
+    },
+    {
+      "path": "examples/pro/health/fhir-condition-bundle.xml",
+      "sha256": "85990ae3592ce95badb0126a90b7eada248c0ead91fd60b2ef3eb5fd1ff36d57"
+    },
+    {
+      "path": "examples/pro/health/fhir-encounter-bundle.json",
+      "sha256": "147c6804784df400b820b1049844ddf445b3e747b66ab50b9fecd56a06a1f05b"
+    },
+    {
+      "path": "examples/pro/health/fhir-encounter-bundle.xml",
+      "sha256": "c1c1ef0992baf1e8a06e887de3a8083ec99e82891767f0e23b080c7a8fb5737d"
+    },
+    {
+      "path": "examples/pro/health/fhir-immunization-bundle.json",
+      "sha256": "79d11859d566efe53830bc360edbfa5517c8a19b75e91ce8f68187c6dbec2735"
+    },
+    {
+      "path": "examples/pro/health/fhir-immunization-bundle.xml",
+      "sha256": "8d505526a5de702c0b3593d58f3f66aada188766785650ef24c1f50b3d661a03"
+    },
+    {
+      "path": "examples/pro/health/fhir-immunization-schedule.json",
+      "sha256": "b3b8a603953da335f8072b06f622f59d29b034e2fac6dbd884c1197bc87b9988"
+    },
+    {
+      "path": "examples/pro/health/fhir-immunization-schedule.xml",
+      "sha256": "c09b555c64656ec7a28f393bb6f09424156e51bb21fcecebe4b85d4d5c24be2f"
+    },
+    {
+      "path": "examples/pro/health/fhir-medication-bundle.json",
+      "sha256": "321fa10afe9d70a4166a12b60e8eaaac825edea7ef3588a3671c12000f23f11e"
+    },
+    {
+      "path": "examples/pro/health/fhir-medication-bundle.xml",
+      "sha256": "10eefb732c164cbc295658a3b58d1516768cc5713e7e9429a39420601ee70a97"
+    },
+    {
+      "path": "examples/pro/health/fhir-procedure-bundle.json",
+      "sha256": "c5e8ea647f50d91f16020ec2b67797ffabf73c8457ec815e218950bc2a01875c"
+    },
+    {
+      "path": "examples/pro/health/fhir-procedure-bundle.xml",
+      "sha256": "4396dc25be29ab441d9a92014413707a8f1bf4c8900c2ea53502205bf058f80a"
+    },
+    {
       "path": "examples/pro/health/fhir-vitals-bundle.json",
       "sha256": "cd53cecb6b05a0ddd3d1c686ed14a7f8099734b3a44bb86c0783b0e72994a4d2"
     },
     {
       "path": "examples/pro/health/fhir-vitals-bundle.xml",
-      "sha256": "8f5aea545c218bb43862f929a73a93c24b606affd3366439b3380933a42db75e"
+      "sha256": "38b06c93da46f5bb68dcf0cc340c60e32098eab4ae4a076a506807f494c94349"
+    },
+    {
+      "path": "examples/pro/health/icd10cm/build_icd10cm_table.py",
+      "sha256": "1bd40979a6f89cd9740c98e9c0136f5b782015d271ea0c447db5a20e96f0bccf"
+    },
+    {
+      "path": "examples/pro/health/icd10cm/icd10cm_common_2027.tsv",
+      "sha256": "4d5723910ca26f771221f67b210c1bb64be48d3be37846479922ba2d2dc916a2"
+    },
+    {
+      "path": "examples/pro/health/icd10pcs/build_icd10pcs_table.py",
+      "sha256": "9980ce20baef4b5a12be2d867ddd932558d657f13ccbdc08b27db3e1010c77cc"
+    },
+    {
+      "path": "examples/pro/health/icd10pcs/icd10pcs_common_2027.tsv",
+      "sha256": "12e28c604f379d70daa1e2e14f8d4fd50efa78160d3261088673fa68fecab377"
     },
     {
       "path": "examples/pro/health/male_names.csv",
@@ -376,6 +524,14 @@
     {
       "path": "examples/pro/health/patient-vitals-perturbed.xml",
       "sha256": "05f80492ffdb1f4783d237a3284ce5cae6aede23b492ddd310255a0c6504c421"
+    },
+    {
+      "path": "examples/pro/health/rxnorm/build_rxnorm_table.py",
+      "sha256": "40584abf8334a836ba355a89e7294f3e5480e48f7ebe728fc17ca3f2a759edb5"
+    },
+    {
+      "path": "examples/pro/health/rxnorm/rxnorm_prescriptions.csv",
+      "sha256": "f3a2a933e7d9341052a798e34cc2ef62903eb407f583077850ddd99f25b69207"
     },
     {
       "path": "examples/pro/health/site-arm-lib.csv",
@@ -610,6 +766,10 @@
       "sha256": "d5050db98826f8d2eb42677e6e606c1922af5d0c024a4634f7765488ec46b0d4"
     },
     {
+      "path": "examples/pro/life-table.xml",
+      "sha256": "9178a43c70c86acf6fe6f93ffa3f29f6c2232f2f35b097aae0d0e0213327b42e"
+    },
+    {
       "path": "examples/pro/mac_vendors.csv",
       "sha256": "b145f388fc53c2faed5c8de319c499c1b76e6b18b9a315e7301f72affbda2b23"
     },
@@ -691,7 +851,7 @@
     },
     {
       "path": "examples/pro/process-flow-callcentre.xml",
-      "sha256": "2e8a0b070471241a3b8e723d95213bded7900a1ffbb1bc5d8009e349ecc82405"
+      "sha256": "dafe333670c2a589c2ab6af83f0c222a987342f050701ed487300916d7f9f0b7"
     },
     {
       "path": "examples/pro/process-flow-checkout-day.csv",
@@ -710,12 +870,24 @@
       "sha256": "a6efefe410c57b1df48d07c871596c6c3e7a21446484e06d8c9c49c8f47f89c5"
     },
     {
+      "path": "examples/pro/process-flow-claims-holidays.csv",
+      "sha256": "3b0e8b2c8113df96266cde3bc7e11fa2d95fa4ca9584d44b9c566b0d9bbd1042"
+    },
+    {
+      "path": "examples/pro/process-flow-claims-office.xml",
+      "sha256": "c2caa45b845ddb538fc4a9600aba0e9e21dbed08fede368b799f99e5665b75fb"
+    },
+    {
       "path": "examples/pro/process-flow-clinic.csv",
       "sha256": "5f64cce89ca907fb8c902dac107d41a3821adc5bc42a84f80c68ec6166976f0f"
     },
     {
       "path": "examples/pro/process-flow-clinic.xml",
       "sha256": "e0198daddb19f72e685683d931c289f14bb9306da0a97b4ea2fabdb240521bb5"
+    },
+    {
+      "path": "examples/pro/process-flow-common-lines.xml",
+      "sha256": "a04fcc8ff69313c334fb84781bcc3504aacfa290456a448bb9c72d3a14a3d87b"
     },
     {
       "path": "examples/pro/process-flow-day.csv",
@@ -739,7 +911,7 @@
     },
     {
       "path": "examples/pro/process-flow-elevators.xml",
-      "sha256": "30f425948610638c2ae543506a827ac42282d4758f99bbf62cb883e31bf73982"
+      "sha256": "ee42c83ad678c5f0bfe8e677a8fc0b5e95b1a3dad8aca5014dcc1624e5a472de"
     },
     {
       "path": "examples/pro/process-flow-grocery-store.csv",
@@ -750,6 +922,10 @@
       "sha256": "7235dd7d990a20fb543ebf277670f83e89e00d86076c0cd1c6f25f86d244d2a6"
     },
     {
+      "path": "examples/pro/process-flow-households.xml",
+      "sha256": "0eaabddaec01ecf3af22624fa7b2e4c4ff98bdfd032f770c98527be92af2e3aa"
+    },
+    {
       "path": "examples/pro/process-flow-lifts-day.csv",
       "sha256": "8217a1bac592a1f29e2ff02a7e3cd4c206804ad97e09518f7a7f141606512705"
     },
@@ -758,12 +934,24 @@
       "sha256": "2184d5d2dbacb43d216f89e1fd18c21159e58677a0f285a4a55a75a3f8314914"
     },
     {
+      "path": "examples/pro/process-flow-marketplace.xml",
+      "sha256": "3abd72610b0456536240dfe4835a3103650c123796614e805c36dedf75f87666"
+    },
+    {
       "path": "examples/pro/process-flow-mmc.csv",
       "sha256": "b6c3cb2cad569e94587ad676807e09b75956261dd7ca509afbdfd2dab954d6f1"
     },
     {
       "path": "examples/pro/process-flow-mmc.xml",
       "sha256": "1ffb403c28adef86a869f8657e171367ccb75fd5f9555648da296a27ac545a87"
+    },
+    {
+      "path": "examples/pro/process-flow-mortality.xml",
+      "sha256": "8a28df896b6299a39961fd15d0c4e425ed7fcecbdd6d19b0b2e91f2fd55657e5"
+    },
+    {
+      "path": "examples/pro/process-flow-plan-history.xml",
+      "sha256": "5149c1dec53914a76c21f4bc7b861d116940597ee16cfc9a1c391063d455b187"
     },
     {
       "path": "examples/pro/process-flow-runway.csv",
@@ -783,7 +971,15 @@
     },
     {
       "path": "examples/pro/process-flow-subway.xml",
-      "sha256": "ced8e2548acbf5b73a16246a4735526d702d1201a9c9a4b84bb251de335d1303"
+      "sha256": "fa1a173c3fd646f62519e13ee239af3abc7145e40a9decd0afcb769d70fbf526"
+    },
+    {
+      "path": "examples/pro/process-flow-timetable-flights.csv",
+      "sha256": "9158d2ae61e92768a721f1d0d9986024b313eb147bf5bd8af2c8bf4204e58bfc"
+    },
+    {
+      "path": "examples/pro/process-flow-timetable.xml",
+      "sha256": "bd3961bc3c2162c2a5f04a85afd56a516f0c045ae030c98c2b2269b5afacbcdf"
     },
     {
       "path": "examples/pro/process-flow-triage.csv",
@@ -792,6 +988,14 @@
     {
       "path": "examples/pro/process-flow-triage.xml",
       "sha256": "8b56ea1c449427652cadf14fcfd53f83f2faa5aba31958df2a28d98f476353c0"
+    },
+    {
+      "path": "examples/pro/process-flow-turnaround.xml",
+      "sha256": "a20c3875cdc6d2e8ffb2232a902310e52d890f33adf91f1f4a720c8fa47e1165"
+    },
+    {
+      "path": "examples/pro/process-flow-vitals.xml",
+      "sha256": "6822b2deb8a66eb1fd57b81b04c9946686689079fef33a27bd6667b02693d102"
     },
     {
       "path": "examples/pro/roll-die.csv",
@@ -864,6 +1068,10 @@
     {
       "path": "examples/pro/software/orders-multi-locale.xml",
       "sha256": "818ac7d1a88ef20701203eaf3bfb1a82a3c99cc7be65210b72fc2e7dfa470f40"
+    },
+    {
+      "path": "examples/pro/ssa_period_life_table_2023.csv",
+      "sha256": "0195becc905b47cf1207e6a8dde70796e9825647ef4721209d35658f141f8985"
     },
     {
       "path": "examples/pro/ssn.csv",
@@ -983,39 +1191,91 @@
     },
     {
       "path": "plugins/spicegrinder/skills/build-spicegrinder-model/references/Model-File-Format-Reference.md",
-      "sha256": "b878cffaea0666e070896cfe865e1ba815015301d8b16c8be929aeb72e8f7e0c"
+      "sha256": "166bcd83cd73045f27235ed52473281ba2f86522f1a977434b85d5a918bef2df"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/build-spicegrinder-model/references/catalog-grounding.md",
+      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
     },
     {
       "path": "plugins/spicegrinder/skills/build-spicegrinder-model/references/component-catalog.md",
-      "sha256": "ba4e3d954909773045e8786b936e8f4f9247d722176c62458cc13092ab0ad80c"
+      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/build-spicegrinder-model/references/component-index.md",
+      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/build-spicegrinder-model/references/java-and-jar.md",
+      "sha256": "ab61decf542a3e83de1fdc38a3449903885394397089bef79946203bb64ad338"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/Model-File-Format-Reference.md",
-      "sha256": "b878cffaea0666e070896cfe865e1ba815015301d8b16c8be929aeb72e8f7e0c"
+      "sha256": "166bcd83cd73045f27235ed52473281ba2f86522f1a977434b85d5a918bef2df"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/Recur-Patterns.md",
-      "sha256": "89874942a7734f11898189b7817a02b7c90670dfc89ded2724a8829b265c8629"
+      "sha256": "d85952a167421914fd67f4aa4c59b722912ed979936db71ec4d2d60af8300931"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/catalog-grounding.md",
+      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/component-catalog.md",
-      "sha256": "ba4e3d954909773045e8786b936e8f4f9247d722176c62458cc13092ab0ad80c"
+      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/component-index.md",
+      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/event-log-recipes.md",
+      "sha256": "152b97e9e166f84a47c1519ab9aa42a5815fbc661f99aef964053d60f400f232"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/expression-and-experiments.md",
+      "sha256": "3856fdea91cd42354c265d32a73d417ede113fa122ef646b6bc1b18117dc144a"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/interview-guide.md",
-      "sha256": "e2c7ce1445966db19f30c933d5dde6241540af040b30cdb7c7f757fbee7cda8d"
+      "sha256": "a0c44f2126e032aefc5a537dd1bfec4117e6a750847f89bc52b175b66058ca10"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/pattern-map.md",
-      "sha256": "1ae67585d60ba3bbb0965bdd16a1077451f226f5f37ef92876a8908a77157c60"
+      "sha256": "8075a7ea2a5e4345b13b7534a0d86ce8aeac5aebf31ac922b28e6fa70389ff59"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/processflow-features.md",
+      "sha256": "a9b6611f55afa5d71c8fa588e8b9230f524fdd5a9f7fda9c3f616ce120edf3a2"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/sample-index.md",
+      "sha256": "3949035306a78aadc44cbe1345e95b9cdce9558a770a66e61a7c18b0a2aeff14"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/slot-models.md",
+      "sha256": "60158e4caa8b6ba0c2236b77c1b29507e3431fa3b823efd1e62541e224262a88"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/verification-checks.md",
-      "sha256": "18c7f8f64b8b0d71052fb93d19910ca8602dc6b6801ab980533c63a4c0a03be0"
+      "sha256": "fbc5cb0de51135288004e2dabe5552222cccb5c297e0a038b8c1bdc920678734"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/explain-model/references/Model-File-Format-Reference.md",
+      "sha256": "166bcd83cd73045f27235ed52473281ba2f86522f1a977434b85d5a918bef2df"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/explain-model/references/catalog-grounding.md",
+      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
     },
     {
       "path": "plugins/spicegrinder/skills/explain-model/references/component-catalog.md",
-      "sha256": "ba4e3d954909773045e8786b936e8f4f9247d722176c62458cc13092ab0ad80c"
+      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/explain-model/references/component-index.md",
+      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
     },
     {
       "path": "plugins/spicegrinder/skills/extend-spicegrinder/references/Customization.md",
@@ -1026,12 +1286,24 @@
       "sha256": "bb701eba0673cc40e2355068e1caa4636f0ad6664bdcf75793e2f610ace2198c"
     },
     {
+      "path": "plugins/spicegrinder/skills/extend-spicegrinder/references/catalog-grounding.md",
+      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
+    },
+    {
       "path": "plugins/spicegrinder/skills/extend-spicegrinder/references/component-catalog.md",
-      "sha256": "ba4e3d954909773045e8786b936e8f4f9247d722176c62458cc13092ab0ad80c"
+      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/extend-spicegrinder/references/component-index.md",
+      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/extend-spicegrinder/references/java-and-jar.md",
+      "sha256": "ab61decf542a3e83de1fdc38a3449903885394397089bef79946203bb64ad338"
     },
     {
       "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/evals.json",
-      "sha256": "80201980893a09073a65149f6bce49aabb5fc88d7b6e168282eb3e36458f6134"
+      "sha256": "937e23d5fb679c152b0b92cd20528750abe49bac9f7d8783cedd33675d896f90"
     },
     {
       "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/files/customer_transactions.csv",
@@ -1050,30 +1322,98 @@
       "sha256": "461e2e22b6e889b4d2879c4654cb423a18a96a35eb793b577b56f2629d271a1e"
     },
     {
+      "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/files/relational-shop/customers.csv",
+      "sha256": "c1bc64b4f2e54c5a4e6250646502a37249c470ae45ac7579d9e6b2f91a1772c5"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/files/relational-shop/order_items.csv",
+      "sha256": "f1d438b780f5be5c40111c622ebf4a8c8907f6c9a20e2ef9de8eebbd01c6c7b3"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/files/relational-shop/orders.csv",
+      "sha256": "0dc6ed7ce39ced40e10ea0b5e1c79a8142541db6c4fbd689103b228baf7e5732"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/files/relational-shop/products.csv",
+      "sha256": "b8cc30e842fc339e858ba070b8988f89589c3a68142551654c1db9fae5479543"
+    },
+    {
       "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/files/sensor_readings.csv",
       "sha256": "3cc57c179b496780b5ede65baabda4178daaaa817a409f027035f1b409ed9cb9"
     },
     {
+      "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/catalog-grounding.md",
+      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
+    },
+    {
       "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/component-catalog.md",
-      "sha256": "ba4e3d954909773045e8786b936e8f4f9247d722176c62458cc13092ab0ad80c"
+      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/component-index.md",
+      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/correlation-and-mixtures.md",
+      "sha256": "672df4dc149e659695514b4ff7d4e5e9aa463716d4b8ec90a919b348bf899794"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/formatting-and-comparison.md",
+      "sha256": "883f156f9d2dd61b37348e9b31d9e9769def6268bc16d63f40f4d0e128141822"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/numeric-fitting.md",
+      "sha256": "8ea94b1843a1c70efd6d8949bfbb48ab6904ef773b66a3d75923da2f35b7481a"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/repeated-entities.md",
+      "sha256": "3fd611ee0c46ce45954e5c9dcd41493120c2a326f77cd60ccfb14e8b258fcf86"
     },
     {
       "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/review-guide.md",
-      "sha256": "d14c6f5b4d3a4c4cef6ea6345eccb71acf8805422768c5f405726b64d06114b5"
+      "sha256": "3b1638a8e9b70c07db6d0504b2412a711a5c263f2a8e0888227a2ed7c20406b1"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/several-tables.md",
+      "sha256": "a79ba48ac269959d1b9fe4e10aeea247b679a7557bfeeec27008402dd778a6f2"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/pii-audit/references/catalog-grounding.md",
+      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
     },
     {
       "path": "plugins/spicegrinder/skills/pii-audit/references/component-catalog.md",
-      "sha256": "ba4e3d954909773045e8786b936e8f4f9247d722176c62458cc13092ab0ad80c"
+      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/pii-audit/references/component-index.md",
+      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
     },
     {
       "path": "plugins/spicegrinder/skills/tune-model-performance/references/ModelAnalyzerApp.md",
       "sha256": "bb701eba0673cc40e2355068e1caa4636f0ad6664bdcf75793e2f610ace2198c"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/tune-model-performance/references/catalog-grounding.md",
+      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/tune-model-performance/references/component-catalog.md",
+      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/tune-model-performance/references/component-index.md",
+      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
+    },
+    {
+      "path": "plugins/spicegrinder/skills/tune-model-performance/references/java-and-jar.md",
+      "sha256": "ab61decf542a3e83de1fdc38a3449903885394397089bef79946203bb64ad338"
     }
   ],
   "owned": [
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "c6679bae1c8ba4cd8bb8d01d05f1c5144d5847c6f9f441aeed93f77e33721754"
+      "sha256": "2471710a38018f6b227c9a0c155133933196e3168d88729d816df53e125c6cc5"
     },
     {
       "path": ".github/workflows/validate-community-models.yml",
@@ -1113,7 +1453,7 @@
     },
     {
       "path": "plugins/spicegrinder/.claude-plugin/plugin.json",
-      "sha256": "e3ff20c7cec55869480cff4811e45aefee21cb0dba08b02d12134472d5b1c624"
+      "sha256": "d4848b1973693c1c2dc9fe50cc728e0ee58c34bd0daaa5f40839eef3e266e5e2"
     },
     {
       "path": "plugins/spicegrinder/LICENSE",
@@ -1157,6 +1497,6 @@
     }
   ],
   "schema": 1,
-  "snapshot_id": "fd3add6c681ddff8",
+  "snapshot_id": "0e34eb04d92dbcde",
   "target": "cookbook"
 }

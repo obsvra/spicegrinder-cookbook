@@ -3,7 +3,7 @@
   A subway of ten stations and three lines: how long do riders take? (Pro; every number is a placeholder)
 
   The places A to J are joined by three lines. Red runs A B C D E and back, Green C G I J and back, Blue round the loop B F G H D C. A train takes 2 minutes between
-  neighbouring places and stops 0.5 minute at each; Red turns round in 2 minutes at each end and Green in 1.5; changing trains takes a 3 minute walk.
+  neighboring places and stops 0.5 minute at each; Red turns round in 2 minutes at each end and Green in 1.5; changing trains takes a 3 minute walk.
     network="Metro: walk=3 ...; Red = A B C D E back hop=2 stop=0.5 turn=2 headway=24/${red}; ..."   the lines, their times and the expected time between trains
     transit="Gate>exit: Metro from=o to=d"   a rider who passes the gate rides the network from place o to place d and then leaves
   Each rider takes the route with the least expected time, worked out once when the model is loaded: waiting counts as half a headway at every boarding, riding as the

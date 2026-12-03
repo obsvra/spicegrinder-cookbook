@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A subscription's plan history: one row per change of plan, not one per event (Pro; every number is a placeholder)
+
+  TODO-110 (D37) rows="changes" in one small model; the clock is in days from 2026-01-01.
+    state="plan=0"            every subscriber starts on the basic plan (0); premium is 1.
+    Month                     a delay of 30 days: each month a basic subscriber upgrades with probability 0.05 or cancels with 0.02, and a
+                              premium one downgrades with 0.03 or cancels with 0.01; Up and Down change the plan (sets) and send them back.
+    rows="changes"            keeps a subscriber's first row (signing up), the rows where the plan changed (the finish at Up or Down) and
+                              the exit (cancelling). Every monthly arrive, start and finish row that changed nothing is not written.
+  With dates="true" every row ends with its ISO date, so the output is a slowly changing dimension: one row per subscriber and plan period.
+  Output columns: time (days), entity, station (0 Month, 1 Up, 2 Down), type (0 arrive, 2 finish, 3 exit), queue, busy, inSystem, plan, date.
+
+  To run it:        grind with a count of 10000 on samples/pro/process-flow-plan-history.xml
+  What to look for: each subscriber's rows are its sign-up (type 0 at Month), its plan changes (type 2 at station 1 or 2, plan flipped)
+                    and its cancellation (type 3). The rows written are about 4 percent of what rows="all" writes with this seed (3,000 rows kept for the first 83,761), and
+                    they are exactly the rows of rows="all" that record a change, in the same order: the simulation does not change.
+-->
+<dataset seed="20261105" columns="time, entity, station, type, queue, busy, inSystem, plan, date">
+  <root node="Subscriptions"/>
+  <nodes>
+    <Exponential name="Signup" lambda="1"/>
+    <Constant name="MonthLength" value="30"/>
+    <Constant name="Instant" value="0"/>
+    <ProcessFlow name="Subscriptions" stations="Month:inf, Up:inf, Down:inf" state="plan=0" sets="Up: plan = 1; Down: plan = 0"
+                 routing="Month[plan == 0]&gt;Up:0.05, Month[plan == 0]&gt;exit:0.02, Month[plan == 0]&gt;Month:0.93; Month[plan == 1]&gt;Down:0.03, Month[plan == 1]&gt;exit:0.01, Month[plan == 1]&gt;Month:0.96; Up&gt;Month:1; Down&gt;Month:1"
+                 clock="origin=2026-01-01 unit=day" dates="true" rows="changes">
+      <input name="Signup" role="arrival"/>
+      <input name="MonthLength" role="service.Month"/>
+      <input name="Instant" role="service.Up, service.Down"/>
+    </ProcessFlow>
+  </nodes>
+</dataset>

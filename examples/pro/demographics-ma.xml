@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  People drawn from the real populations of Massachusetts's 351 towns and cities (Pro; TODO-113)
+
+  The town table, demographics_ma_towns.csv, holds the US Census Bureau's American Community Survey 2020-2024 5-year estimates for each
+  town: population by sex and age band (B01001), race (B02001), Hispanic or Latino origin (B03003) and households by income (B19001).
+  It is a US government work in the public domain; it holds aggregate estimates only, no microdata. The weighted FlatFile draws a town
+  in proportion to its population; Demographics then draws a person in it.
+  Output columns: town, county, sex (1 male, 0 female), age (years), race (1 White, 2 Black, 3 American Indian and Alaska Native,
+  4 Asian, 5 Native Hawaiian and Other Pacific Islander, 6 Some Other Race, 7 Two or More Races), hispanic (1 or 0), householdIncome
+  (dollars, the income of a household drawn from the town's brackets).
+
+  The 85-and-over age band follows the survivors in SSA's period life table beside this file (lifeTable=, TODO-131): ages from 85 on
+  are drawn by the person-years lived at each age by sex, so about a tenth of people 85 and over are 95 or older, as in the US
+  population, rather than a third under an even spread over 85 to 99. Remove lifeTable for the even spread.
+
+  Other states or the whole US: build_demographics.py, beside this file, writes the same table for any states, by town, place or county,
+  from the Census Bureau's files (no API key); run it with python3 and its states and level options (its help lists them, for example
+  New York's counties). Put the table beside your model
+  and change file= below. The table's header comment carries the Census citation; keep it with the data.
+
+  To run it:        grind with a count of 100000 on samples/pro/demographics-ma.xml
+  What to look for: the shares follow the table. Over the state, 9.46 percent of people live in Boston city, 13.30 percent are Hispanic
+                    or Latino and 48.9 percent are male (computed from the table); with this seed 100,000 rows give 9.53, 13.25 and 49.0
+                    percent. Within a town, race, origin and income are drawn independently of sex and age and of each other: the published
+                    tables give only their margins. householdIncome is a household's income, not the person's own.
+-->
+<dataset seed="20261105" columns="town, county, sex, age, race, hispanic, householdIncome">
+  <root node="Person"/>
+  <nodes>
+    <FlatFile name="Town" file="demographics_ma_towns.csv" mode="weighted" weightColumn="0" skipHeader="true" textColumns="1,2"/>
+    <Demographics name="Person" lifeTable="ssa_period_life_table_2023.csv">
+      <input name="Town"/>
+    </Demographics>
+  </nodes>
+</dataset>

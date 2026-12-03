@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A marketplace fulfillment desk: orders are picked, packed by their own seller, and sent to review when packing runs long (Pro; every number is a placeholder)
+
+  Four TODO-125 (D33 F6) features in one small model; the clock is in minutes:
+    stations="... Seller[3]:2,1,1 ..."   three sellers with their own packers: Seller1 has 2, Seller2 and Seller3 have 1 each (per-member capacity).
+    routing="Pick>Seller[seller]:1"     each order goes to its own seller: the member whose 0-based index is the order's seller
+                                        (0 is Seller1). One edge instead of one conditional edge per seller.
+    priority="Seller: tier - waited / 10"   rush orders (tier 0) go first, but every 10 minutes of waiting is worth one tier, so a
+                                        standard order (tier 1) that has waited 10 minutes longer than a rush order goes before it. The
+                                        key reads waited, so each seller looks at its whole queue when a packer frees.
+    overruns="Seller: elapsed > 6 > Review"   a packing that has taken 6 minutes is stopped there and the order goes to Review (a
+                                        delay of 5 minutes on average); the packer is free at once. About 7 percent of orders overrun.
+  Orders arrive one a minute on average; half are for Seller1, 30 percent for Seller2 and 20 percent for Seller3, and a quarter are rush.
+  Picking takes 1.2 minutes on average at two pickers, packing 2.8 (Gamma, shape 2). Seller2 is the busy one: 0.84 of its packer's time.
+  Output is one row per order: exitTime, order, sojourn, wait, service, visits, seller (0 to 2), tier (0 rush, 1 standard), overruns (0 or 1).
+
+  To run it:        grind with a count of 200000 on samples/pro/process-flow-marketplace.xml
+  What to look for: orders for Seller2 wait longest (8.1 minutes on average, against 1.8 for Seller1 and 2.4 for Seller3, with this seed and the
+                    first 2,000 rows dropped); the priority only reorders who waits, so these means are the same under any priority. At Seller2
+                    the 99th percentile of the wait is 31.9 minutes for rush orders and 41.6 for standard ones. Change the priority to
+                    priority="Seller: tier" (no aging) and rush orders barely wait (99th percentile 8.7) while the standard tail grows to 51.7:
+                    the aging term is what bounds how long a standard order can be passed over. The overrun column is 1 on about 7 percent of
+                    rows; those orders have service time 6 at their seller plus their review.
+-->
+<dataset seed="20261104" columns="exitTime, order, sojourn, wait, service, visits, seller, tier, overruns">
+  <root node="Desk"/>
+  <nodes>
+    <Exponential name="Gap" lambda="1"/>
+    <Categorical name="SellerOf" weights="5 3 2"/>
+    <Categorical name="TierOf" weights="1 3"/>
+    <Append name="Order">
+      <input name="SellerOf"/>
+      <input name="TierOf"/>
+    </Append>
+    <Gamma name="PickTime" shape="4" scale="0.3"/>
+    <Gamma name="PackTime" shape="2" scale="1.4"/>
+    <Exponential name="ReviewTime" lambda="0.2"/>
+    <ProcessFlow name="Desk" output="entities" stations="Pick:2, Seller[3]:2,1,1, Review:inf" attributes="seller, tier"
+                 routing="Pick&gt;Seller[seller]:1; Review&gt;exit:1"
+                 priority="Seller: tier - waited / 10" overruns="Seller: elapsed &gt; 6 &gt; Review">
+      <input name="Gap" role="arrival"/>
+      <input name="Order" role="entity"/>
+      <input name="PickTime" role="service.Pick"/>
+      <input name="PackTime" role="service.Seller"/>
+      <input name="ReviewTime" role="service.Review"/>
+    </ProcessFlow>
+  </nodes>
+</dataset>
