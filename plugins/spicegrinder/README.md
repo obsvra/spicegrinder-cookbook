@@ -13,6 +13,8 @@ Six skills for working with [SpiceGrinder](https://obsvra.com), Obsvra's local, 
 | `tune-model-performance` | Review a model's cost and find its bottleneck nodes | Yes, to measure. Without an install it gives a structural review clearly labeled as unmeasured and never quotes a number it didn't measure |
 | `extend-spicegrinder` | Write custom generators, filters and business objects in Java | Pro, for custom components. The cost check needs an install; without one the skill says the component hasn't been profiled |
 
+These skills match SpiceGrinder 2.0. A seventh skill, `fit-database-to-sample`, turns a sample or schema of several related tables into one database model; it needs Pro and comes with SpiceGrinder Pro rather than with this plugin.
+
 Each skill carries a snapshot of the documentation it needs (`references/`) so it works without an install. The snapshot is a point in time, and the skills say so when they fall back to it. SpiceGrinder Free is a free download at <https://obsvra.com/get-spicegrinder>; Free models are limited to 20 nodes and numeric output, and a few components are Pro-only. The skills tell you which tier a component needs.
 
 ## Install

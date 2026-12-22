@@ -21,6 +21,10 @@ Upon user request, or when the user indicates a potential PII risk.
 
 3) Scan the model for business objects that have a `fictionalOnly` parameter (the catalog from step 1 lists which ones do) and flag any left at its default of `false` when the stated use case is compliance-sensitive test data.
 
+4) Check the files a model reads, not only its components. A `Lookup`'s `file="..."` is a reference table drawn from by key, often written from a real sample; `FlatFile` and `Rows` read files too. Every value in such a file is replayed into the output, so a value that fewer than 10 sample rows share (a city with one customer, a phone prefix of one company) can single out a real record. If you can't read the file, report it as an unverified source.
+
+5) For a `<database>` model (Pro 2.0), check every `<table>`'s nodes as above, each table's `format` and `types` attributes, and every file its nodes read. A `ref` or `key` names columns, not values.
+
 ## Output Format
 
 Indicate which (if any) components of a model are at risk for PII violations and suggest remediations.
