@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Machine repair, a closed network (GAP-4, D76). PRO: ProcessFlow. Time is in HOURS; one row per event.
+     Twelve machines run, break down (each about every 10 hours) and wait for one of three fitters, who take about 2 hours
+     a repair; a repaired machine runs again. Nobody arrives and nobody leaves: initial puts the twelve machines in place
+     at time 0 (two broken and being repaired, ten running), and with no arrival input the network is closed.
+     Columns: time, entity (the machine), station (0 Run, 1 Repair), type (0 arrive, 1 start, 2 finish), queue, busy, inSystem (always 12 after time 0).
+     The long-run mean number broken is 2.308 (finite-source M/M/3//12; eval/oracle/models/machine-repair.xml checks it).
+     To start from the state at the end of a shift instead: run grind with the state-out option and until set, then
+     initial="table" initialColumns="station,remaining,since,arrived,wait,service,visits,escalated" and an input with role="initial". -->
+<dataset columns="time, machine, station, type, queue, busy, inSystem" seed="12">
+  <root node="Shop"/>
+  <nodes>
+    <Exponential name="Uptime" lambda="0.1"/>
+    <Exponential name="Repair" lambda="0.5"/>
+    <ProcessFlow name="Shop" stations="Run:inf, Repair:3" routing="Run>Repair:1; Repair>Run:1"
+        initial="Repair: 2; Run: 10">
+      <input name="Uptime" role="service.Run"/>
+      <input name="Repair" role="service.Repair"/>
+    </ProcessFlow>
+  </nodes>
+</dataset>

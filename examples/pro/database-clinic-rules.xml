@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The clinic test data with the app's two rules built in: database-clinic.xml after the walkthrough's step 4 fix.
+  From the schema alone (database-clinic-schema.sql, PostgreSQL) and what the app's team knows about its first
+  customer. No sample and no real data were read at any step.
+  A SpiceGrinder Pro database model. Made from `schema skeleton database-clinic-schema.sql`, then edited by hand as in
+  docs/Walkthrough-Test-Data-from-a-Schema.md, step 3:
+    - 12 clinics, about 6 providers each, 5,000 patients, about 4 appointments a patient (the declares)
+    - specialties: half family medicine, a quarter pediatrics, then cardiology and dermatology
+    - visits on weekdays of 2025, 8:00 to 16:45 in 15-minute slots; "today" is 2025-09-01, so earlier visits are
+      over (85% completed, 9% cancelled, 6% no-shows) and later ones are booked (92%) or cancelled (8%)
+    - 15, 30, 45 or 60 minutes, most 30; a copay on a completed visit, a $25 fee on a no-show, none otherwise
+    - diagnoses only on completed visits: one, sometimes up to four, from twelve common ICD-10-CM codes
+  The two rules database-clinic.xml leaves to fail are built in: a provider's slot (day and 15-minute time) is used
+  at most once in the whole table, and a code at most once on a visit, both with Distinct, which redraws a value
+  already used in its group. Checked: 0 double bookings and 0 repeated codes at 1x, at 10x and under seeds 2 to 5.
+  Run it:   grind samples/pro/database-clinic-rules.xml with an out folder, or format sql with dialect postgres.
+-->
+<database engineVersion="2.0" seed="1" scale="1">
+	<definitions>
+		<declare name="rows_clinic" value="12"/>
+		<declare name="provider_per_clinic" value="6"/>
+		<declare name="rows_patient" value="5000"/>
+		<declare name="appointment_per_patient" value="4"/>
+		<declare name="extra_diagnoses" value="0.6"/>
+		<declare name="today" value="245"/>
+	</definitions>
+
+	<!-- clinic: rows_clinic rows at scale 1 -->
+	<table name="clinic" count="${round(scale * rows_clinic)}" key="clinic_id" start="1" hidden="n_provider"
+	       format="name: Name %d, city: label(Austin|Berlin|Cairo|Dublin|Lima|Lyon|Madrid|Nagoya|Oslo|Porto|Quito|Seattle|Toronto|Turin|Vienna|Zurich), opened_on: date(2020-01-01)"
+	       types="clinic_id: serial, name: varchar (80), city: varchar (60), opened_on: date"
+	       columns="clinic_id, name, city, opened_on, n_provider">
+		<root node="Out"/>
+		<nodes>
+			<Constant name="Key1" value="0"/>
+			<Sequence name="Seq2" start="1" step="1"/>
+			<Categorical name="Pick3" weights="1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"/>
+			<Uniform name="U4" min="0" max="1826"/>
+			<Poisson name="Children5" lambda="${provider_per_clinic}"/>
+			<Append name="All6"><input name="Key1"/><input name="Seq2"/><input name="Pick3"/><input name="U4"/><input name="Children5"/></Append>
+			<Arrange name="Ordered7" columns="0, 1, 2, 3, 4"><input name="All6"/></Arrange>
+			<ToInteger name="Out" mode="round" indexes="1, 2, 3, 4"><input name="Ordered7"/></ToInteger>
+		</nodes>
+	</table>
+
+	<!-- provider: provider_per_clinic rows per clinic row -->
+	<table name="provider" key="provider_id" start="1" ref="clinic_id: clinic"
+	       format="first_name: label(Ana|Ben|Chloe|David|Emma|Farid|Grace|Hiro|Ines|Jamal|Kara|Liam|Maya|Noah|Olga|Pedro|Quinn|Rosa|Sam|Tara), last_name: label(Adams|Baker|Chen|Diaz|Evans|Fischer|Garcia|Hughes|Ito|Jones|Khan|Lopez|Moreau|Nguyen|Okafor|Patel|Rossi|Silva|Tanaka|Weber), specialty: label(family|pediatrics|cardiology|dermatology)"
+	       types="provider_id: serial, clinic_id: integer, first_name: varchar (40), last_name: varchar (40), specialty: varchar (20), supervisor_id: integer"
+	       columns="provider_id, clinic_id, first_name, last_name, specialty, supervisor_id">
+		<root node="Out"/>
+		<nodes>
+			<Rows name="Owner8" table="clinic" columns="clinic_id, n_provider"/>
+			<Pool name="PerOwner9" countColumn="1"><input name="Owner8" role="entity"/></Pool>
+			<Constant name="Key10" value="0"/>
+			<Categorical name="Pick11" weights="1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"/>
+			<Categorical name="Pick12" weights="1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"/>
+			<Categorical name="Pick13" weights="50, 25, 15, 10"/>
+			<Constant name="Zero14" value="0"/>
+			<Calculate name="Blank15" expression="y[0] = log(-1)"><input name="Zero14"/></Calculate>
+			<Append name="All16"><input name="PerOwner9"/><input name="Key10"/><input name="Pick11"/><input name="Pick12"/><input name="Pick13"/><input name="Blank15"/></Append>
+			<Arrange name="Ordered17" columns="1, 0, 2, 3, 4, 5"><input name="All16"/></Arrange>
+			<ToInteger name="Out" mode="round" indexes="2, 3, 4"><input name="Ordered17"/></ToInteger>
+		</nodes>
+	</table>
+
+	<!-- patient: rows_patient rows at scale 1 -->
+	<table name="patient" count="${round(scale * rows_patient)}" key="patient_id" start="1" hidden="n_appointment"
+	       format="first_name: label(Ana|Ben|Chloe|David|Emma|Farid|Grace|Hiro|Ines|Jamal|Kara|Liam|Maya|Noah|Olga|Pedro|Quinn|Rosa|Sam|Tara), last_name: label(Adams|Baker|Chen|Diaz|Evans|Fischer|Garcia|Hughes|Ito|Jones|Khan|Lopez|Moreau|Nguyen|Okafor|Patel|Rossi|Silva|Tanaka|Weber), birth_date: date(1940-01-01), email: user%d@example.com, phone: 555-%04d"
+	       types="patient_id: bigserial, first_name: varchar (40), last_name: varchar (40), birth_date: date, email: varchar (120), phone: varchar (20)"
+	       columns="patient_id, first_name, last_name, birth_date, email, phone, n_appointment">
+		<root node="Out"/>
+		<nodes>
+			<Constant name="Key18" value="0"/>
+			<Categorical name="Pick19" weights="1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"/>
+			<Categorical name="Pick20" weights="1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"/>
+			<Uniform name="U21" min="0" max="23740"/>
+			<Sequence name="Seq22" start="1" step="1"/>
+			<Uniform name="U23" min="0" max="9999"/>
+			<Poisson name="Children24" lambda="${appointment_per_patient}"/>
+			<Append name="All25"><input name="Key18"/><input name="Pick19"/><input name="Pick20"/><input name="U21"/><input name="Seq22"/><input name="U23"/><input name="Children24"/></Append>
+			<Arrange name="Ordered26" columns="0, 1, 2, 3, 4, 5, 6"><input name="All25"/></Arrange>
+			<ToInteger name="Out" mode="round" indexes="1, 2, 3, 4, 5, 6"><input name="Ordered26"/></ToInteger>
+		</nodes>
+	</table>
+
+	<!-- appointment: appointment_per_patient rows per patient row. Day 0 is Monday 2024-12-30; day 245 is 2025-09-01 -->
+	<table name="appointment" key="appointment_id" start="1" ref="patient_id: patient, provider_id: provider" hidden="n_diagnosis"
+	       format="starts_at: date(2024-12-30, yyyy-MM-dd HH:mm:ss), status: label(booked|completed|cancelled|no_show), copay: %.2f"
+	       types="appointment_id: bigserial, patient_id: bigint, provider_id: integer, starts_at: timestamp, minutes: smallint, status: varchar(9), copay: numeric (7, 2)"
+	       columns="appointment_id, patient_id, provider_id, starts_at, minutes, status, copay, n_diagnosis">
+		<root node="Out"/>
+		<nodes>
+			<Rows name="Owner" table="patient" columns="patient_id, n_appointment"/>
+			<Pool name="PerOwner" countColumn="1"><input name="Owner" role="entity"/></Pool>
+			<Constant name="Key" value="0"/>
+			<!-- one group for the whole table (the constant key column): a provider's slot is never booked twice -->
+			<Append name="Whole"><input name="PerOwner"/><input name="Key"/></Append>
+			<Rows name="Prov" table="provider" mode="unweighted" columns="provider_id"/>
+			<Uniform name="Weekday" min="0" max="260"/>
+			<Uniform name="Slot" min="0" max="36"/>
+			<Append name="ProvWhen"><input name="Prov"/><input name="Weekday"/><input name="Slot"/></Append>
+			<Calculate name="ProvSlot" dimension="3" expression="y[0] = x[0]; y[1] = floor(x[1]); y[2] = floor(x[2])"><input name="ProvWhen"/></Calculate>
+			<Distinct name="Booked" key="1">
+				<input name="Whole" role="group"/>
+				<input name="ProvSlot" role="draw"/>
+			</Distinct>
+			<Uniform name="U" min="0" max="1"/>
+			<Empirical name="Minutes" values="15:30, 30:45, 45:15, 60:10"/>
+			<Empirical name="Copay" values="0:20, 20:30, 30:35, 40:15"/>
+			<Poisson name="Extra" lambda="${extra_diagnoses}"/>
+			<!-- 0 patient, 1 key, 2 provider, 3 weekday, 4 slot, 5 status draw, 6 minutes, 7 copay, 8 extra diagnoses -->
+			<Append name="Draws"><input name="Booked"/><input name="U"/><input name="Minutes"/><input name="Copay"/><input name="Extra"/></Append>
+			<!-- 0 patient, 1 key, 2 provider, 3 starts at (day + time of day), 4 status (0 booked, 1 completed, 2 cancelled,
+			     3 no-show), 5 minutes, 6 copay (blank when nothing is charged), 7 diagnoses (only on a completed visit) -->
+			<Calculate name="All" dimension="8"
+			           expression="let d = floor(x[3] / 5) * 7 + mod(x[3], 5);
+			                       let st = if(d &lt; ${today}, if(x[5] &lt; 0.85, 1, if(x[5] &lt; 0.94, 2, 3)), if(x[5] &lt; 0.92, 0, 2));
+			                       y[0] = x[0]; y[1] = x[1]; y[2] = x[2];
+			                       y[3] = d + (8 + x[4] / 4) / 24; y[4] = st; y[5] = x[6];
+			                       y[6] = if(st == 1, x[7], if(st == 3, 25, log(-1)));
+			                       y[7] = if(st == 1, 1 + if(x[8] &gt; 3, 3, x[8]), 0)">
+				<input name="Draws"/>
+			</Calculate>
+			<Arrange name="Ordered" columns="1, 0, 2, 3, 5, 4, 6, 7"><input name="All"/></Arrange>
+			<ToInteger name="Out" mode="round" indexes="4, 5, 7"><input name="Ordered"/></ToInteger>
+		</nodes>
+	</table>
+
+	<!-- diagnosis: each completed appointment's lines (1 to 4), from twelve common ICD-10-CM codes by weight -->
+	<table name="diagnosis" key="appointment_id, line_no" ref="appointment_id: appointment"
+	       format="icd10_code: label(Z00.00|I10|E11.9|J06.9|E78.5|Z23|M54.50|F41.1|J02.9|N39.0|R05.9|Z00.129)"
+	       types="appointment_id: bigint, line_no: smallint, icd10_code: varchar (8)"
+	       columns="appointment_id, line_no, icd10_code">
+		<root node="Out"/>
+		<nodes>
+			<Rows name="Owner38" table="appointment" columns="appointment_id, n_diagnosis"/>
+			<Pool name="PerOwner39" countColumn="1"><input name="Owner38" role="entity"/></Pool>
+			<!-- no code twice on one visit: Distinct redraws a code already on the visit -->
+			<Categorical name="U42" weights="18, 14, 10, 9, 8, 8, 7, 6, 6, 5, 5, 4"/>
+			<Distinct name="Coded" key="0">
+				<input name="PerOwner39" role="group"/>
+				<input name="U42" role="draw"/>
+			</Distinct>
+			<Recur name="Line40" initial="0, -1" appendInput="true" expression="y[0] = if(x[0] == s[1], s[0] + 1, 1); y[1] = x[0]"><input name="Coded"/></Recur>
+			<Arrange name="Ordered44" columns="2, 0, 3"><input name="Line40"/></Arrange>
+			<ToInteger name="Out" mode="round" indexes="1, 2"><input name="Ordered44"/></ToInteger>
+		</nodes>
+	</table>
+</database>

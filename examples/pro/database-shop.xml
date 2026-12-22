@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A shop database in one file: customers, products, orders and order lines, with every key and reference kept.
+     A database model (Pro): each <table> is a model, and the tables run in the order their references give. Keys
+     are numbered after generation (start, gaps, sortBy) and references follow them (ref). Orders end when the
+     customers they read in order run out (Rows mode="sequential"), so their number follows from each customer's
+     fitted number of orders; products are dealt to order lines by their fitted sales (Rows mode="deal"), once per order (Distinct); a second
+     pass over orders adds their lines up (Rows mode="summary") for the subtotal, shipping and total. Hidden columns
+     are read by later tables and never written.
+       grind database-shop.xml with out=out/: about the sample's size (3,000 customers, 400 products)
+       grind database-shop.xml with out=out/ and scale=10: ten times as many
+     Written by the fit-database-to-sample skill from a synthetic shop sample (relational eval run 10, 2026-11-20),
+     which scored every key, reference and cross-table rule at 1x and 10x. Day 0 is 2022-01-01. -->
+<database seed="20261120" scale="1">
+	<definitions>
+		<declare name="customers" value="3000"/>
+		<declare name="products" value="400"/>
+		<declare name="orders" value="7148"/>
+		<declare name="items" value="18557"/>
+		<declare name="last_day" value="1276"/>
+		<!-- orders on or after this day (2025-06-21) are still shipped or processing -->
+		<declare name="recent_day" value="1267"/>
+		<declare name="fee" value="6.99"/>
+		<declare name="free_ship_from" value="75"/>
+		<declare name="enterprise_discount" value="0.9"/>
+	</definitions>
+
+	<!-- customers: ids from 1001 rising with the signup day, with the sample's skipped ids -->
+	<table name="customers" count="${round(scale * customers)}" key="customer_id" sortBy="signup_date" start="1001" gaps="gap"
+	       format="signup_date: date(2022-01-01), segment: label(consumer|smallbiz|enterprise), region: label(NE|SE|MW|SW|W)"
+	       columns="customer_id, signup_date, segment, region, gap">
+		<root node="Out"/>
+		<nodes>
+			<Constant name="Id" value="0"/>
+			<Uniform name="SignupRaw" min="0" max="1096"/>
+			<Calculate name="Signup" expression="y[0] = floor(x[0])"><input name="SignupRaw"/></Calculate>
+			<Categorical name="Segment" weights="2093, 747, 160"/>
+			<Categorical name="Region" weights="659, 595, 549, 455, 742"/>
+			<Empirical name="Gap" values="1:2770, 2:48, 3:54, 4:38, 5:42, 6:48"/>
+			<Append name="Out">
+				<input name="Id"/>
+				<input name="Signup"/>
+				<input name="Segment"/>
+				<input name="Region"/>
+				<input name="Gap"/>
+			</Append>
+		</nodes>
+	</table>
+
+	<!-- products: SKU-00017 ... with the sample's skipped numbers, a category, a price ending .99
+	     (log-normal per category), active Y/N, and a hidden number of order lines each product is
+	     dealt (the sample's per-product counts as a smooth table: a few best sellers, a long tail) -->
+	<table name="products" count="${round(scale * products)}" key="sku" start="17" gaps="gap" hidden="n_sales"
+	       size="${round(scale * items)}" sizeOf="n_sales" sizeTolerance="0.02"
+	       format="sku: SKU-%05d, category: label(apparel|books|electronics|garden|kitchen|office|tools|toys), active: label(N|Y)"
+	       columns="sku, category, list_price, active, gap, n_sales">
+		<root node="Out"/>
+		<nodes>
+			<Constant name="Id" value="0"/>
+			<Categorical name="Category" weights="51, 50, 52, 50, 56, 48, 46, 47"/>
+			<Append name="WithCat"><input name="Id"/><input name="Category"/></Append>
+			<!-- one branch per category: the whole-dollar part of the price, log-normal -->
+			<Lognormal name="P0" mu="3.314" sigma="0.553"/>
+			<Lognormal name="P1" mu="2.557" sigma="0.605"/>
+			<Lognormal name="P2" mu="4.520" sigma="0.595"/>
+			<Lognormal name="P3" mu="3.404" sigma="0.579"/>
+			<Lognormal name="P4" mu="3.341" sigma="0.574"/>
+			<Lognormal name="P5" mu="2.911" sigma="0.555"/>
+			<Lognormal name="P6" mu="3.850" sigma="0.610"/>
+			<Lognormal name="P7" mu="2.986" sigma="0.534"/>
+			<Switch name="Priced" key="1">
+				<input name="WithCat" role="input"/>
+				<input name="P0" value="0"/>
+				<input name="P1" value="1"/>
+				<input name="P2" value="2"/>
+				<input name="P3" value="3"/>
+				<input name="P4" value="4"/>
+				<input name="P5" value="5"/>
+				<input name="P6" value="6"/>
+				<input name="P7" value="7"/>
+			</Switch>
+			<Bernoulli name="Active" p="0.9075"/>
+			<Empirical name="Gap" values="1:322, 2:13, 3:14, 4:17, 5:18, 6:15"/>
+			<QuantileTable name="SalesRaw" sample="1,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,13,13,13,13,13,13,13,13,13,13,13,13,13,13,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,15,15,15,15,15,15,15,15,16,16,16,16,16,16,16,16,16,16,16,17,17,17,17,17,17,17,17,18,18,18,18,18,18,18,18,18,18,19,19,19,19,19,19,19,19,19,20,20,20,20,21,21,21,21,21,21,21,21,22,22,22,22,23,23,23,23,24,24,24,25,25,25,25,25,26,26,26,26,27,28,28,28,30,30,30,31,31,31,31,31,31,32,32,32,32,32,33,34,34,34,36,37,37,38,38,38,39,39,41,41,43,44,44,44,45,46,48,49,49,50,51,51,52,53,54,55,55,56,57,62,65,66,69,71,71,72,76,82,84,84,90,90,94,95,100,104,108,114,115,126,129,130,141,154,173,174,193,202,206,212,247,280,291,353,370,479,522,659,793,1060,1651,2935"/>
+			<Append name="Row">
+				<input name="Priced"/>
+				<input name="Active"/>
+				<input name="Gap"/>
+				<input name="SalesRaw"/>
+			</Append>
+			<!-- 0 id, 1 category, 2 price draw, 3 active, 4 gap, 5 sales -->
+			<Calculate name="Cooked" dimension="6"
+			           expression="y[2] = max(3, round(x[2])) + 0.99; y[5] = max(1, round(1.088 * x[5]))">
+				<input name="Row"/>
+			</Calculate>
+			<Arrange name="Out" columns="0, 1, 2, 3, 4, 5"><input name="Cooked"/></Arrange>
+		</nodes>
+	</table>
+
+	<!-- orders: each customer's orders, in customer order (the table ends with the customers).
+	     The number of orders is drawn here, negative binomial by segment, a little higher for
+	     longer-standing customers; the date is uniform between signup and the export date. -->
+	<table name="orders" key="order_id" sortBy="order_date" start="500001" ref="customer_id: customers"
+	       size="${round(scale * orders)}" sizeTolerance="0.01" hidden="segment, n_lines"
+	       format="order_date: date(2022-01-01), ship_date: date(2022-01-01), status: label(delivered|cancelled|returned|shipped|processing)"
+	       columns="order_id, customer_id, order_date, status, ship_date, segment, n_lines">
+		<root node="Out"/>
+		<nodes>
+			<!-- two readers of the customers, in step: one feeds the count draw, one passes the columns -->
+			<Rows name="CustA" table="customers" columns="signup_date, segment"/>
+			<Draw name="Count" distribution="NegativeBinomial"
+			      params="let rr = choose(x[1], 1.57, 1.48, 1.37); let mm = choose(x[1], 1.356, 3.285, 11.594) * (0.692 + 0.543 * (${last_day} - x[0]) / ${last_day}); r = rr; p = rr / (rr + mm)">
+				<input name="CustA"/>
+			</Draw>
+			<Rows name="CustB" table="customers" columns="customer_id, signup_date, segment"/>
+			<Append name="WithCount"><input name="CustB"/><input name="Count"/></Append>
+			<!-- 0 customer, 1 signup, 2 segment, 3 count (left out by Pool) -->
+			<Pool name="PerCust" countColumn="3"><input name="WithCount" role="entity"/></Pool>
+			<Uniform name="UDate" min="0" max="1"/>
+			<Uniform name="UStatus" min="0" max="1"/>
+			<Empirical name="ShipLag" values="1:1467, 2:2251, 3:1668, 4:817, 5:305, 6:86, 7:31, 8:8, 9:1"/>
+			<Append name="A">
+				<input name="PerCust"/>
+				<input name="UDate"/>
+				<input name="UStatus"/>
+				<input name="ShipLag"/>
+			</Append>
+			<!-- lines per order by segment (consumer, smallbiz, enterprise) -->
+			<Empirical name="LinesC" values="1:444, 2:374, 3:135, 4:36, 5:9, 6:2"/>
+			<Empirical name="LinesS" values="1:205, 2:351, 3:259, 4:124, 5:48, 6:9, 7:4, 8:1"/>
+			<Empirical name="LinesE" values="1:59, 2:150, 3:226, 4:226, 5:169, 6:86, 7:50, 8:23, 9:9, 10:2, 11:1"/>
+			<Switch name="WithLines" key="2">
+				<input name="A" role="input"/>
+				<input name="LinesC" value="0"/>
+				<input name="LinesS" value="1"/>
+				<input name="LinesE" value="2"/>
+			</Switch>
+			<!-- 0 customer, 1 signup, 2 segment, 3 u date, 4 u status, 5 ship lag, 6 lines -->
+			<Calculate name="Raw" dimension="7"
+			           expression="let d = x[1] + floor(x[3] * (${last_day} + 1 - x[1]));
+			                       let st = if(d >= ${recent_day}, if(x[4] &lt; 0.646, 3, 4), if(x[4] &lt; 0.0668, 1, if(x[4] &lt; 0.127, 2, 0)));
+			                       y[0] = 0; y[1] = x[0]; y[2] = d; y[3] = st;
+			                       y[4] = if(st == 1 || st == 4, log(-1), d + x[5]);
+			                       y[5] = x[2]; y[6] = x[6]">
+				<input name="WithLines"/>
+			</Calculate>
+			<ToInteger name="Out" mode="round" indexes="1, 6"><input name="Raw"/></ToInteger>
+		</nodes>
+	</table>
+
+	<!-- order_items: each order's lines, in order (the table ends with the orders), the product dealt
+	     from the products by their fitted number of lines and never twice in one order, a quantity by
+	     segment, the list price (10% off for enterprise customers) and the line total -->
+	<table name="order_items" key="order_id, line_no" ref="order_id: orders, sku: products"
+	       columns="order_id, line_no, sku, quantity, unit_price, line_total">
+		<root node="Out"/>
+		<nodes>
+			<Rows name="Ord" table="orders" columns="order_id, segment, n_lines"/>
+			<Pool name="PerOrder" countColumn="2"><input name="Ord" role="entity"/></Pool>
+			<Rows name="Prod" table="products" mode="deal" countColumn="n_sales" columns="sku, list_price"/>
+			<Distinct name="NewProd" key="0" columns="0">
+				<input name="PerOrder" role="group"/>
+				<input name="Prod" role="draw"/>
+			</Distinct>
+			<!-- 0 order, 1 segment, 2 sku, 3 list price -->
+			<Empirical name="QtyC" values="1:4085, 2:766, 3:254"/>
+			<Empirical name="QtyS" values="1:2221, 2:2313, 3:1138, 4:366, 5:91, 6:15, 7:3"/>
+			<Empirical name="QtyE" values="1:539, 2:688, 3:690, 4:602, 5:578, 6:570, 7:492, 8:454, 9:384, 10:331, 11:293, 12:228, 13:219, 14:188, 15:164, 16:137, 17:134, 18:103, 19:81, 20:80, 21:61, 22:48, 23:37, 24:35, 25:23, 26:24, 27:13, 28:23, 29:17, 30:10, 31:12, 32:4, 33:10, 34:5, 35:2, 36:6, 37:5, 38:3, 39:1, 40:2, 41:2, 42:1, 43:3, 44:2, 45:1"/>
+			<Switch name="WithQty" key="1">
+				<input name="NewProd" role="input"/>
+				<input name="QtyC" value="0"/>
+				<input name="QtyS" value="1"/>
+				<input name="QtyE" value="2"/>
+			</Switch>
+			<!-- line number: counts up within an order, back to 1 when the order changes -->
+			<Recur name="Numbered" initial="0, -1" appendInput="true"
+			       expression="y[0] = if(x[0] == s[1], s[0] + 1, 1); y[1] = x[0]">
+				<input name="WithQty"/>
+			</Recur>
+			<!-- 0 line, 1 prev order, 2 order, 3 segment, 4 sku, 5 list price, 6 quantity -->
+			<Calculate name="Raw" dimension="6"
+			           expression="let up = if(x[3] == 2, round(x[5] * 100 * ${enterprise_discount}) / 100, x[5]);
+			                       y[0] = x[2]; y[1] = x[0]; y[2] = x[4]; y[3] = x[6]; y[4] = up; y[5] = round(x[6] * up * 100) / 100">
+				<input name="Numbered"/>
+			</Calculate>
+			<ToInteger name="Out" mode="round" indexes="0, 1, 2, 3"><input name="Raw"/></ToInteger>
+		</nodes>
+	</table>
+
+	<!-- orders, second pass: subtotal = the sum of the lines, a shipping fee under the free-shipping
+	     threshold, total = subtotal + fee -->
+	<table name="orders" after="order_items"
+	       columns="order_id, customer_id, order_date, status, ship_date, segment, n_lines, subtotal, shipping_fee, order_total">
+		<root node="Out"/>
+		<nodes>
+			<Rows name="Self" table="orders"/>
+			<Rows name="Sum" table="order_items" mode="summary" by="order_id" measures="subtotal = sum(line_total)"/>
+			<Append name="Both"><input name="Self"/><input name="Sum"/></Append>
+			<!-- 0 id .. 6 n_lines, 7 subtotal -->
+			<Calculate name="Out" dimension="10"
+			           expression="let sub = round(x[7] * 100) / 100;
+			                       let f = if(sub &lt; ${free_ship_from}, ${fee}, 0);
+			                       y[7] = sub; y[8] = f; y[9] = round((sub + f) * 100) / 100">
+				<input name="Both"/>
+			</Calculate>
+		</nodes>
+	</table>
+</database>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pro/Import library for database-chinook.xml: a person's name from the US frequency lists.
+     A person's name, half female and half male, from the US frequency lists (SSA given names, Census
+     surnames; see the CSV headers). One composite column: printed whole as "Sophia Peterson", or split
+     with Extract (fields givenName, surname). -->
+<dataset columns="person">
+	<root node="Person"/>
+	<nodes>
+		<PersonAssembler name="Person">
+			<input name="GenderGiven" role="genderGiven"/>
+			<input name="Surname" role="surname"/>
+		</PersonAssembler>
+		<Mix name="GenderGiven">
+			<input name="Female" weight="0.5"/>
+			<input name="Male" weight="0.5"/>
+		</Mix>
+		<Append name="Female"><input name="FemaleLabel"/><input name="FemaleName"/></Append>
+		<Constant name="FemaleLabel" value="female" type="string"/>
+		<FlatFile name="FemaleName" file="female_names_weighted.csv" mode="weighted"/>
+		<Append name="Male"><input name="MaleLabel"/><input name="MaleName"/></Append>
+		<Constant name="MaleLabel" value="male" type="string"/>
+		<FlatFile name="MaleName" file="male_names_weighted.csv" mode="weighted"/>
+		<FlatFile name="Surname" file="surnames_weighted.csv" mode="weighted"/>
+	</nodes>
+</dataset>

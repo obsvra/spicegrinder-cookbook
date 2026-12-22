@@ -22,13 +22,26 @@ Generated from the samples by `SampleIndex --write`; do not edit. One line per s
 | samples/pro/address-columns.xml | Pro | Sample SpiceGrinder model: a street address split into separate columns with Extract. | Address, Extract, FlatFile |
 | samples/pro/address.xml | Pro | Sample SpiceGrinder model: nominal-realism US street address via the Address generator. | Address, FlatFile |
 | samples/pro/appointment-time.xml | Pro | Sample SpiceGrinder model: business-hours appointment time via the Time generator. | Time, Uniform |
+| samples/pro/benchmarks/anomaly-latency.xml | Pro | Anomaly detection benchmark with known truth (USE-5, D75): a web service's metrics per minute, with every incident labeled. | Append, Calculate, Normal, Recur, Sequence, ToInteger, Uniform |
+| samples/pro/benchmarks/causal-uplift.xml | Pro | Causal inference benchmark with known truth (USE-5, D75): an offer sent to some customers, with both potential outcomes kept. | Append, Calculate, Exponential, Lognormal, Normal, Sequence, ToInteger, Uniform |
+| samples/pro/benchmarks/forecast-demand.xml | Pro | Forecasting benchmark with known truth (USE-5, D75): two years of hourly orders at a store, and the mean they were drawn from. | Append, Calculate, Draw, Sequence, ToInteger |
+| samples/pro/benchmarks/fraud-payments.xml | Pro | Fraud detection benchmark with known truth (USE-5, D75): card payments, a few of them fraud, each labeled with its pattern. | Append, Calculate, Normal, Sequence, ToInteger, Uniform |
 | samples/pro/business-day.xml | Pro | Sample SpiceGrinder model: US federal business day via the BusinessDay generator. | BusinessDay, Constant |
+| samples/pro/chinook-employee-details.xml | Pro | Pro/Import library for database-chinook.xml: an employee's own columns. | Address, Append, Arrange, Calculate, Constant, Email, Extract, FlatFile, Import, Lookup, Uniform |
+| samples/pro/chinook-person.xml | Pro | Pro/Import library for database-chinook.xml: a person's name from the US frequency lists. | Append, Constant, FlatFile, Mix, PersonAssembler |
+| samples/pro/chinook-title.xml | Pro | Pro/Import library for database-chinook.xml: a title of one to three common words. | Append, Constant, FlatFile, Mix, PersonAssembler |
 | samples/pro/collaborate-demo.xml | Pro | Sample SpiceGrinder model: the Collaborate channel worked example. | CollaborationBeacon, CollaborationWatcher, Constant |
 | samples/pro/company-name.xml | Pro | Sample SpiceGrinder model: business/company name via the CompanyName generator. | Append, CompanyName, FlatFile |
 | samples/pro/const-lib.xml | Pro | — | Constant |
 | samples/pro/copula-mixture-payments.xml | Pro | Card payments as a mixture of regimes (TODO-128 C2, D53) | CopulaMixture |
 | samples/pro/creditcard.xml | Pro | Sample SpiceGrinder model: credit card number via the CreditCard generator (default mode). | CreditCard, FlatFile |
 | samples/pro/d6-lib.xml | Pro | Pro/Import library: a single reusable "d6" unit: Uniform[1,7) -> ToInteger(floor). | ToInteger, Uniform |
+| samples/pro/database-chinook.xml | Pro | A music store database in one file (Chinook): eleven tables, artists to invoice lines, every key and reference kept. | Address, Append, Arrange, Calculate, Categorical, Constant, Distinct, Email, Empirical, Exponential, Extract, FlatFile, Import, Lognormal, Lookup, Mix, Pool, QuantileTable, Recur, Rows, Sequence, Switch, ToInteger, Uniform |
+| samples/pro/database-clinic-rules.xml | Pro | The clinic test data with the app's two rules built in: database-clinic.xml after the walkthrough's step 4 fix. | Append, Arrange, Calculate, Categorical, Constant, Distinct, Empirical, Poisson, Pool, Recur, Rows, Sequence, ToInteger, Uniform |
+| samples/pro/database-clinic.xml | Pro | Test data for a clinic scheduling app, from its schema alone (database-clinic-schema.sql, PostgreSQL) and what the | Append, Arrange, Calculate, Categorical, Constant, Empirical, Poisson, Pool, Recur, Rows, Sequence, ToInteger, Uniform |
+| samples/pro/database-mailings.xml | Pro | A table library (D70): this database takes its customers from the shop database beside it, so the shop's | Append, Categorical, Constant, Rows |
+| samples/pro/database-returns.xml | Pro | A table group (D71): this database takes the shop's order lines with every table they need, in one step, and adds | Append, Bernoulli, Categorical, Constant, Pool, Rows |
+| samples/pro/database-shop.xml | Pro | A shop database in one file: customers, products, orders and order lines, with every key and reference kept. | Append, Arrange, Bernoulli, Calculate, Categorical, Constant, Distinct, Draw, Empirical, Lognormal, Pool, QuantileTable, Recur, Rows, Switch, ToInteger, Uniform |
 | samples/pro/date-of-birth.xml | Pro | Sample SpiceGrinder model: realistic adult date of birth via the Date generator. | Date, Uniform |
 | samples/pro/declare-lib.xml | Pro | — | Constant |
 | samples/pro/demographics-ma.xml | Pro | People drawn from the real populations of Massachusetts's 351 towns and cities (Pro; TODO-113) | Demographics, FlatFile |
@@ -87,12 +100,14 @@ Generated from the samples by `SampleIndex --write`; do not edit. One line per s
 | samples/pro/life-table.xml | Pro | Age at death for babies born in 2026, drawn from the Social Security Administration's period life table (Pro; TODO-114) | Append, Bernoulli, Constant, LifeTable |
 | samples/pro/macaddress.xml | Pro | Sample SpiceGrinder model: 6-byte MAC address via the MACAddress generator. | FlatFile, MACAddress |
 | samples/pro/npi.xml | Pro | Sample SpiceGrinder model: US National Provider Identifier via the NPI generator. | NPI |
+| samples/pro/otel-shop.xml | Pro | A small web shop for observability test data (USE-1, D74). PRO: ProcessFlow. Time is in SECONDS; one row per event. | Categorical, Constant, Exponential, Lognormal, ProcessFlow |
 | samples/pro/person-model.xml | Pro | Sample SpiceGrinder model: random US-style person identity. | Append, Constant, FlatFile, Mix, PersonAssembler |
 | samples/pro/person-name-usa-female.xml | Pro | Sample SpiceGrinder model: realistically-frequency-weighted US female full name. | Append, FlatFile |
 | samples/pro/person-name-usa-male.xml | Pro | Sample SpiceGrinder model: realistically-frequency-weighted US male full name. | Append, FlatFile |
 | samples/pro/perturb-additive.xml | Pro | Perturb with mode="add": noise bursts that ride on a live baseline (PRO).  One row = one reading of a temperature sensor. | Exponential, Geometric, Normal, Perturb, ToInteger |
 | samples/pro/phone.xml | Pro | Sample SpiceGrinder model: US (NANP) phone number via the Phone generator. | FlatFile, Phone |
 | samples/pro/process-flow-atm.xml | Pro | An ATM with cash that runs out and a machine that can fail in the middle of a transaction (Pro). | Calculate, Exponential, ProcessFlow, Uniform |
+| samples/pro/process-flow-blocking.xml | Pro | Blocking: a cutter that stops when the buffer in front of the welder is full (Pro; every number is a placeholder) | Constant, Exponential, ProcessFlow |
 | samples/pro/process-flow-callcentre.xml | Pro | A call center: staff by shift, callers who hang up, and a line that fills (Pro). | Exponential, ProcessFlow |
 | samples/pro/process-flow-checkout-day.xml | Pro | One day of the grocery store, ending when the last customer has left (PRO: ProcessFlow, closes). | Calculate, Exponential, Gamma, Lognormal, ProcessFlow |
 | samples/pro/process-flow-checkout.xml | Pro | A grocery store's day as one ProcessFlow: shopping, then the checkout lane with the fewest customers (PRO: ProcessFlow). | Calculate, Exponential, Gamma, Lognormal, ProcessFlow |
@@ -105,6 +120,7 @@ Generated from the samples by `SampleIndex --write`; do not edit. One line per s
 | samples/pro/process-flow-grocery-store.xml | Pro | The Ep 02 grocery store, grown up: cashier shifts and a bank of self-checkout kiosks watched by one attendant (PRO: ProcessFlow, declare). | Append, Calculate, Exponential, Gamma, NegativeBinomial, ProcessFlow, Uniform |
 | samples/pro/process-flow-households.xml | Pro | Households: a child's checkup waits while anyone in the household is sick (Pro; every number is a placeholder) | Calculate, Constant, Gamma, ProcessFlow, Sequence |
 | samples/pro/process-flow-lifts-day.xml | Pro | Two lifts through a working day: up-traffic in the morning, down-traffic in the evening (Pro). | Bernoulli, Calculate, Constant, Exponential, ProcessFlow |
+| samples/pro/process-flow-machine-repair.xml | Pro | Machine repair, a closed network (GAP-4, D76). PRO: ProcessFlow. Time is in HOURS; one row per event. | Exponential, ProcessFlow |
 | samples/pro/process-flow-marketplace.xml | Pro | A marketplace fulfillment desk: orders are picked, packed by their own seller, and sent to review when packing runs long (Pro; every number is a placeholder) | Append, Categorical, Exponential, Gamma, ProcessFlow |
 | samples/pro/process-flow-mmc.xml | Pro | ProcessFlow, the smallest case: a service desk with two agents and one line (M/M/2) (PRO: ProcessFlow). | Exponential, ProcessFlow, Recur |
 | samples/pro/process-flow-mortality.xml | Pro | Lifetimes under an age-banded mortality hazard by sex (Pro; the rates are illustrative placeholders, not a published life table) | Categorical, Constant, Exponential, ProcessFlow |
@@ -170,4 +186,4 @@ Generated from the samples by `SampleIndex --write`; do not edit. One line per s
 | samples/software/orders-multi-locale-free.xml | Free | FREE-TIER variant of samples/pro/software/orders-multi-locale.xml. | Append, Categorical, Lognormal, Poisson, ToInteger, Uniform |
 | samples/software/transaction-volume-profiles.xml | Free | SHOWCASE (Free): Transaction volume by customer profile (retail vs corporate) | Append, Lognormal, Mix, Poisson |
 
-165 samples.
+181 samples.

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Causal inference benchmark with known truth (USE-5, D75): an offer sent to some customers, with both potential outcomes kept.
+
+  One row is one customer. The offer was not randomized: it went more often to customers who already spent more, and they also
+  spend more next month whether they get it or not. So the naive difference in mean outcome between treated and untreated
+  customers overstates the offer's effect. A method that adjusts for past_spend (matching, weighting, regression, a causal forest)
+  should get close to the true average effect.
+    age, tenure_months, past_spend   what the analyst sees about each customer before the offer (the confounders)
+    treated                          1 when the customer got the offer
+    outcome                          spend next month: truth_y1 for a treated customer, truth_y0 for the others
+    truth_propensity                 the probability this customer got the offer, by construction
+    truth_y0, truth_y1               spend next month without and with the offer: the same customer, the same noise
+    truth_effect                     truth_y1 - truth_y0. It differs by customer: larger for new customers (tenure under 12 months),
+                                     smaller for older ones. Its mean is the average treatment effect (ATE); its mean over treated
+                                     customers is the ATT.
+  Drop the truth_ columns before estimating. Metrics: the error in the estimated ATE and ATT, and for a per-customer model the
+  root mean squared error against truth_effect (PEHE). See docs/Benchmarks.md.
+
+  How it is built, per customer:
+    z = (ln(past_spend) - ln(80)) / 0.8                         past_spend is Lognormal(ln 80, 0.8)
+    propensity = 1 / (1 + exp(-(-0.6 + confounding * z)))     kept within [0.03, 0.97] so every kind of customer has both arms
+    y0 = max(0, 10 + 0.25 * past_spend + 0.1 * tenure_months + noise)          noise is Normal(0, 8)
+    effect = 6 + 4 * (tenure_months < 12) - 0.08 * (age - 45)
+    y1 = max(0, y0 before the max + effect)
+  Run it: grind with a count of 20000 and a header. Levers: confounding (0 is a randomized test; the default 1.2 is strong).
+  Free: Sequence, Uniform, Exponential, Lognormal, Normal, Append, Calculate and ToInteger only.
+-->
+<dataset seed="20261208" columns="customer_id, age, tenure_months, past_spend, treated, outcome, truth_propensity, truth_y0, truth_y1, truth_effect">
+  <definitions>
+    <declare name="confounding" value="1.2" type="number" min="0" max="5"/>
+  </definitions>
+  <root node="Out"/>
+  <nodes>
+    <Sequence name="Id" start="1" step="1"/>
+    <Uniform name="Age" min="18" max="81"/>
+    <Exponential name="Tenure" mean="24"/>
+    <Lognormal name="Spend" mu="4.382026634673881" sigma="0.8"/>
+    <Normal name="Noise" mean="0" sigma="8"/>
+    <Uniform name="Assign" min="0" max="1"/>
+    <Append name="Draws">
+      <input name="Id"/>
+      <input name="Age"/>
+      <input name="Tenure"/>
+      <input name="Spend"/>
+      <input name="Noise"/>
+      <input name="Assign"/>
+    </Append>
+    <Calculate name="Customer" dimension="10" expression="let age = floor(x[1]); let tenure = floor(x[2]); let spend = round(x[3] * 100) / 100;
+        let z = (log(spend) - 4.382026634673881) / 0.8;
+        let prop = min(0.97, max(0.03, 1 / (1 + exp(-(-0.6 + ${confounding} * z)))));
+        let raw0 = 10 + 0.25 * spend + 0.1 * tenure + x[4];
+        let effect = 6 + 4 * (tenure &lt; 12) - 0.08 * (age - 45);
+        let y0 = round(max(0, raw0) * 100) / 100; let y1 = round(max(0, raw0 + effect) * 100) / 100;
+        let treated = x[5] &lt; prop;
+        y[0] = x[0]; y[1] = age; y[2] = tenure; y[3] = spend; y[4] = treated; y[5] = if(treated, y1, y0);
+        y[6] = round(prop * 1000000) / 1000000; y[7] = y0; y[8] = y1; y[9] = round((y1 - y0) * 100) / 100">
+      <input name="Draws"/>
+    </Calculate>
+    <ToInteger name="Out" mode="round" indexes="0, 1, 2, 4">
+      <input name="Customer"/>
+    </ToInteger>
+  </nodes>
+</dataset>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pro/Import library for database-chinook.xml: an employee's own columns.
+     An employee's own columns, for the Chinook store's staff in Alberta: last name, first name, birth date
+     and hire date (days since 1900-01-01), street line, postcode, phone, fax and email. Postcode, phone and
+     fax are shapes filled with random digits (employee-contact.csv), so no real number is used; the email is
+     a random word and number at the store's domain. -->
+<dataset columns="LastName, FirstName, BirthDate, HireDate, Address, PostalCode, Phone, Fax, Email">
+	<root node="Out"/>
+	<nodes>
+		<Import name="Person" file="chinook-person.xml"/>
+		<Extract name="Names" fields="surname, givenName"><input name="Person"/></Extract>
+		<!-- born 1947 to 1975, hired April 2002 to March 2004, as in the sample -->
+		<Uniform name="BirthRaw" min="17166" max="27757"/>
+		<Uniform name="HireRaw" min="37345" max="38075"/>
+		<Append name="DaysRaw"><input name="BirthRaw"/><input name="HireRaw"/></Append>
+		<Calculate name="Days" expression="y[0] = floor(x[0]); y[1] = floor(x[1])"><input name="DaysRaw"/></Calculate>
+		<Address name="Addr" country="CA" unitProbability="0">
+			<input name="Location" role="location"/>
+			<input name="Street" role="street"/>
+		</Address>
+		<FlatFile name="Location" file="city_province_postal_ca.csv" mode="weighted" weightColumn="0"/>
+		<FlatFile name="Street" file="street_names_ca_weighted.csv" mode="weighted"/>
+		<Extract name="StreetLine" fields="streetLine"><input name="Addr"/></Extract>
+		<Constant name="Canada" value="Canada" type="string"/>
+		<!-- 0 last, 1 first, 2 birth, 3 hire, 4 street, 5 country -->
+		<Append name="Row"><input name="Names"/><input name="Days"/><input name="StreetLine"/><input name="Canada"/></Append>
+		<Lookup name="Contact" file="chinook-employee-contact.csv" on="Country" key="5" weightColumn="weight" columns="PostalCode, Phone, Fax" fill="PostalCode, Phone, Fax">
+			<input name="Row"/>
+		</Lookup>
+		<Email name="Mail" nameBased="false" wordListFile="email_words.txt"><input name="Domain" role="domain"/></Email>
+		<Constant name="Domain" value="chinookcorp.com" type="string"/>
+		<Append name="All"><input name="Contact"/><input name="Mail"/></Append>
+		<Arrange name="Out" columns="0, 1, 2, 3, 4, 6, 7, 8, 9"><input name="All"/></Arrange>
+	</nodes>
+</dataset>

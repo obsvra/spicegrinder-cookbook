@@ -1,0 +1,54 @@
+Country,City,State,weight
+Argentina,Buenos Aires,,1
+Australia,Sidney,NSW,1
+Austria,Vienne,,1
+Belgium,Brussels,,1
+Brazil,Brasília,DF,1
+Brazil,Rio de Janeiro,RJ,1
+Brazil,São José dos Campos,SP,1
+Brazil,São Paulo,SP,2
+Canada,Edmonton,AB,1
+Canada,Halifax,NS,1
+Canada,Montréal,QC,1
+Canada,Ottawa,ON,1
+Canada,Toronto,ON,1
+Canada,Vancouver,BC,1
+Canada,Winnipeg,MB,1
+Canada,Yellowknife,NT,1
+Chile,Santiago,,1
+Czech Republic,Prague,,2
+Denmark,Copenhagen,,1
+Finland,Helsinki,,1
+France,Bordeaux,,1
+France,Dijon,,1
+France,Lyon,,1
+France,Paris,,2
+Germany,Berlin,,2
+Germany,Frankfurt,,1
+Germany,Stuttgart,,1
+Hungary,Budapest,,1
+India,Bangalore,,1
+India,Delhi,,1
+Ireland,Dublin,Dublin,1
+Italy,Rome,RM,1
+Netherlands,Amsterdam,VV,1
+Norway,Oslo,,1
+Poland,Warsaw,,1
+Portugal,Lisbon,,1
+Portugal,Porto,,1
+Spain,Madrid,,1
+Sweden,Stockholm,,1
+USA,Boston,MA,1
+USA,Chicago,IL,1
+USA,Cupertino,CA,1
+USA,Fort Worth,TX,1
+USA,Madison,WI,1
+USA,Mountain View,CA,2
+USA,New York,NY,1
+USA,Orlando,FL,1
+USA,Redmond,WA,1
+USA,Reno,NV,1
+USA,Salt Lake City,UT,1
+USA,Tucson,AZ,1
+United Kingdom,Edinburgh,,1
+United Kingdom,London,,2

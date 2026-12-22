@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A small web shop for observability test data (USE-1, D74). PRO: ProcessFlow. Time is in SECONDS; one row per event.
+     Requests (entities) arrive at 5 a second, of three kinds (attribute type): 0 browse 60%, 1 search 30%, 2 buy 10%.
+       browse:  gateway > auth > catalog
+       search:  gateway > auth > search > catalog
+       buy:     gateway > auth > catalog > checkout > payments
+     catalog, search and checkout each hold a database connection (pool DB, 4) while they work.
+     Three incidents, each set by declares named incident_<name>_start, _end, _kind and _stations (the otel tool reads them as ground truth):
+       db        1500-2700 s    every database step (catalog, search, checkout) takes dbSlow (4) times as long
+       payments  3600-3900 s    payments has no servers: a buy waits 2 s, retries once after 1 s, then fails (err = 504)
+       spike     5100-6000 s    traffic goes from 5 to 45 requests a second (spikeRps)
+     State err is 0, or 504 for a failed payment, or 429 for a request the gateway turns away (more than 200 waiting).
+     Expected outside incidents: gateway about 5 ms, a browse about 50 ms end to end, a buy about 0.5 s. -->
+<dataset engineVersion="2.0" seed="2026">
+	<definitions>
+		<declare name="incident_db_start" value="1500"/>
+		<declare name="incident_db_end" value="2700"/>
+		<declare name="incident_db_kind" value="latency" type="text"/>
+		<declare name="incident_db_stations" value="catalog search checkout" type="text"/>
+		<declare name="incident_payments_start" value="3600"/>
+		<declare name="incident_payments_end" value="3900"/>
+		<declare name="incident_payments_kind" value="outage" type="text"/>
+		<declare name="incident_payments_stations" value="payments" type="text"/>
+		<declare name="incident_spike_start" value="5100"/>
+		<declare name="incident_spike_end" value="6000"/>
+		<declare name="incident_spike_kind" value="traffic" type="text"/>
+		<declare name="incident_spike_stations" value="gateway" type="text"/>
+		<declare name="rps" value="5"/>
+		<declare name="spikeRps" value="45"/>
+		<declare name="dbSlow" value="4"/>
+	</definitions>
+	<root node="Shop"/>
+	<nodes>
+		<Exponential name="Gap" lambda="1"/>
+		<Categorical name="Kind" weights="0.6 0.3 0.1"/>
+		<Lognormal name="Gateway" mu="-5.298" sigma="0.3"/>
+		<Lognormal name="Auth" mu="-4.605" sigma="0.4"/>
+		<Lognormal name="Catalog" mu="-3.507" sigma="0.5"/>
+		<Lognormal name="Search" mu="-2.526" sigma="0.6"/>
+		<Lognormal name="Checkout" mu="-2.12" sigma="0.4"/>
+		<Lognormal name="Payments" mu="-1.204" sigma="0.5"/>
+		<Constant name="Zero" value="0"/>
+		<Constant name="One" value="1"/>
+		<ProcessFlow name="Shop"
+			stations="gateway:8, auth:4, catalog:6, search:2, checkout:4, payments:2, retry:inf, fail:inf, reject:inf"
+			entry="gateway"
+			attributes="type"
+			state="err=0"
+			resources="DB:4"
+			needs="catalog: DB; search: DB; checkout: DB"
+			serviceScale="catalog: if(time &gt;= ${incident_db_start} &amp;&amp; time &lt; ${incident_db_end}, ${dbSlow}, 1); search: if(time &gt;= ${incident_db_start} &amp;&amp; time &lt; ${incident_db_end}, ${dbSlow}, 1); checkout: if(time &gt;= ${incident_db_start} &amp;&amp; time &lt; ${incident_db_end}, ${dbSlow}, 1)"
+			schedule="payments: 0:2, ${incident_payments_start}:0, ${incident_payments_end}:2"
+			timeouts="payments: 2 &gt; retry"
+			queueLimit="gateway: 200 &gt; reject"
+			sets="fail: err = 504; reject: err = 429"
+			routing="gateway&gt;auth:1; auth[type=1]&gt;search:1; auth&gt;catalog:1; search&gt;catalog:1; catalog[type=2]&gt;checkout:1; catalog&gt;exit:1; checkout&gt;payments:1; payments&gt;exit:1; retry[escalated &gt;= 2]&gt;fail:1; retry&gt;payments:1; fail&gt;exit:1; reject&gt;exit:1"
+			rate="0:${rps}, ${incident_spike_start}:${spikeRps}, ${incident_spike_end}:${rps}"
+			until="7200">
+			<input name="Gap" role="arrival"/>
+			<input name="Kind" role="entity"/>
+			<input name="Gateway" role="service.gateway"/>
+			<input name="Auth" role="service.auth"/>
+			<input name="Catalog" role="service.catalog"/>
+			<input name="Search" role="service.search"/>
+			<input name="Checkout" role="service.checkout"/>
+			<input name="Payments" role="service.payments"/>
+			<input name="One" role="service.retry"/>
+			<input name="Zero" role="service.fail, service.reject"/>
+		</ProcessFlow>
+	</nodes>
+</dataset>

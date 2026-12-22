@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A table group (D71): this database takes the shop's order lines with every table they need, in one step, and adds
+     its own returns table. <tables from="order_items" with="parents"> brings order_items, the orders and products it
+     reads and refers to, and the customers the orders read: four tables, and the second pass that totals each order,
+     since everything it needs comes along. The brought tables give the shop's own rows at the same seed and scale; the
+     scale here makes a fifth of the shop. The returns table is this database's own and reads the brought order lines.
+       grind database-returns.xml with out=out/: the shop at a fifth of its size, and about one line in twenty returned
+       validate database-returns.xml: each brought table, with where it came from
+       normalize database-returns.xml: the same database as one file, with the shop's tables written in -->
+<database seed="20261120" scale="0.2">
+	<tables file="database-shop.xml" from="order_items" with="parents"/>
+	<table name="returns" key="return_id" start="1" ref="order_id: orders, sku: products"
+	       format="reason: label(damaged|wrong item|changed mind)"
+	       columns="order_id, line_no, sku, return_id, reason">
+		<root node="Out"/>
+		<nodes>
+			<!-- every order line in order; each is returned (once) with probability 0.05 -->
+			<Rows name="Line" table="order_items" columns="order_id, line_no, sku"/>
+			<Bernoulli name="Ret" p="0.05"/>
+			<Append name="Flagged"><input name="Line"/><input name="Ret"/></Append>
+			<Pool name="Returned" countColumn="3"><input name="Flagged" role="entity"/></Pool>
+			<Constant name="Id" value="0"/>
+			<Categorical name="Reason" weights="2, 3, 5"/>
+			<Append name="Out"><input name="Returned"/><input name="Id"/><input name="Reason"/></Append>
+		</nodes>
+	</table>
+</database>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Fraud detection benchmark with known truth (USE-5, D75): card payments, a few of them fraud, each labeled with its pattern.
+
+  One row is one payment; perDay payments a day (default 2,000), so 60,000 rows are 30 days. No real data is behind it: every
+  distribution below is written here.
+    day, hour            when the payment was made
+    amount               in dollars
+    distance_km          from the cardholder's home
+    merchant_category    0 grocery, 1 restaurants, 2 fuel, 3 online, 4 electronics, 5 travel
+    card_age_days        how long the card has existed
+    payments_last_hour   the card's other payments in the hour before this one
+    new_device           1 when the device or terminal was not seen on this card before
+    truth_fraud          1 for a fraudulent payment
+    truth_pattern        0 legitimate; 1 card testing (tiny online amounts, many in an hour); 2 account takeover (large online or
+                         electronics purchases, a new device, often at night); 3 stolen card used far away (travel, electronics,
+                         fuel, hundreds of kilometers from home)
+  The hard parts: fraud is rare (prevalence, default 0.5%); 4% of legitimate payments are far from home (people travel) and 3%
+  come from a new device; and the mix of patterns drifts, card testing rising from 15% to 60% of fraud over the month while
+  account takeover falls. A model trained on the first weeks sees a different mix in the last.
+  Suggested split: train on days 0 to 20, test on days 21 to 29. Drop the truth_ columns before training. Metrics: precision and
+  recall at a fixed alert rate (0.5% of payments), and the area under the precision-recall curve. See docs/Benchmarks.md.
+
+  Each row draws seven uniforms and five standard normals; one Calculate turns them into the payment, choosing each column's
+  distribution by the pattern.
+  Run it: grind with a count of 60000 and a header. Levers: the declares prevalence and perDay.
+  Free: Sequence, Uniform, Normal, Append, Calculate and ToInteger only.
+-->
+<dataset seed="20261210" columns="payment_id, day, hour, amount, distance_km, merchant_category, card_age_days, payments_last_hour, new_device, truth_fraud, truth_pattern">
+  <definitions>
+    <declare name="prevalence" value="0.005" type="number" min="0" max="1"/>
+    <declare name="perDay" value="2000" type="int" min="1" max="100000000"/>
+  </definitions>
+  <root node="Out"/>
+  <nodes>
+    <Sequence name="Id" start="1" step="1"/>
+    <Uniform name="UFraud" min="0" max="1"/>
+    <Uniform name="UPattern" min="0" max="1"/>
+    <Uniform name="UCat" min="0" max="1"/>
+    <Uniform name="UDevice" min="0" max="1"/>
+    <Uniform name="UHour" min="0" max="1"/>
+    <Uniform name="UVel" min="0" max="1"/>
+    <Uniform name="UFar" min="0" max="1"/>
+    <Normal name="Z0" mean="0" sigma="1"/>
+    <Normal name="Z1" mean="0" sigma="1"/>
+    <Normal name="Z2" mean="0" sigma="1"/>
+    <Normal name="Z3" mean="0" sigma="1"/>
+    <Normal name="Z4" mean="0" sigma="1"/>
+    <Append name="Draws">
+      <input name="Id"/>
+      <input name="UFraud"/>
+      <input name="UPattern"/>
+      <input name="UCat"/>
+      <input name="UDevice"/>
+      <input name="UHour"/>
+      <input name="UVel"/>
+      <input name="UFar"/>
+      <input name="Z0"/>
+      <input name="Z1"/>
+      <input name="Z2"/>
+      <input name="Z3"/>
+      <input name="Z4"/>
+    </Append>
+    <!-- columns in: 0 id; 1 fraud, 2 pattern, 3 category, 4 device, 5 hour, 6 velocity and 7 far-away uniforms; 8 to 12 normals -->
+    <Calculate name="Payment" dimension="11" expression="let id = x[0]; let day = floor((id - 1) / ${perDay});
+        let drift = day / 30;
+        let fraud = x[1] &lt; ${prevalence};
+        let w1 = 0.15 + 0.45 * min(1, drift); let w2 = 0.45 - 0.25 * min(1, drift);
+        let pat = if(fraud, if(x[2] &lt; w1, 1, if(x[2] &lt; w1 + w2, 2, 3)), 0);
+        let catLegit = lookup(x[3], 0,0, 0.35,1, 0.55,2, 0.70,3, 0.90,4, 0.95,5);
+        let cat = choose(pat, catLegit, 3, if(x[3] &lt; 0.6, 4, 3), if(x[3] &lt; 0.4, 5, if(x[3] &lt; 0.7, 4, 2)));
+        let hourLegit = mod(round(14 + 4 * x[8]) + 24, 24);
+        let hour = choose(pat, hourLegit, floor(x[5] * 24), if(x[5] &lt; 0.5, 1 + floor(x[5] * 10), hourLegit), hourLegit);
+        let amount = choose(pat, exp(3.6 + 0.9 * x[9]), 0.5 + 4.5 * x[7], exp(5.5 + 0.6 * x[9]), exp(4.5 + 0.8 * x[9]));
+        let legitFar = x[7] &lt; 0.04;
+        let dist = choose(pat, if(legitFar, exp(6 + 0.8 * x[10]), exp(1.5 + 1.0 * x[10])), exp(1.5 + 1.0 * x[10]), exp(2.5 + 1.0 * x[10]), exp(6 + 0.8 * x[10]));
+        let cardAge = exp(6 + 1.2 * x[11]);
+        let vel = choose(pat, floor(-log(1 - x[6]) * 0.4), 5 + floor(x[6] * 26), floor(-log(1 - x[6]) * 1.2), floor(-log(1 - x[6]) * 0.8));
+        let device = x[4] &lt; choose(pat, 0.03, 0.6, 0.9, 0.2);
+        y[0] = id; y[1] = day; y[2] = hour; y[3] = round(amount * 100) / 100; y[4] = round(dist * 10) / 10; y[5] = cat;
+        y[6] = floor(cardAge); y[7] = vel; y[8] = device; y[9] = pat &gt; 0; y[10] = pat">
+      <input name="Draws"/>
+    </Calculate>
+    <ToInteger name="Out" mode="round" indexes="0, 1, 2, 5, 6, 7, 8, 9, 10">
+      <input name="Payment"/>
+    </ToInteger>
+  </nodes>
+</dataset>
