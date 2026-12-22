@@ -138,6 +138,26 @@
       "sha256": "36d497c027bb3699b7229e638bedfaa8eebdc7efe7dd03bfad90c7aca1521ec8"
     },
     {
+      "path": "examples/pro/benchmarks/anomaly-latency.xml",
+      "sha256": "262c01d44070652a0fd8d23ec06e20928cff1694479bda48dc0c110d5c3f9ec0"
+    },
+    {
+      "path": "examples/pro/benchmarks/baselines.py",
+      "sha256": "16be4f92ddfae540d1e21050ff89517f38be14c9797601884ec2d87d288949ed"
+    },
+    {
+      "path": "examples/pro/benchmarks/causal-uplift.xml",
+      "sha256": "1a13ad814b23ebb6f67829cf6b8d64571fe76ecd5000ed4eab0edb79ffcc7942"
+    },
+    {
+      "path": "examples/pro/benchmarks/forecast-demand.xml",
+      "sha256": "aafc7656c4215c863c6def4a19505f5050c0097053fa78416207ca8464ecc8b8"
+    },
+    {
+      "path": "examples/pro/benchmarks/fraud-payments.xml",
+      "sha256": "642af8d73a40f930e1a4680b9ecab0c211d436ed3ebc601e6d079762beb182bf"
+    },
+    {
       "path": "examples/pro/build_demographics.py",
       "sha256": "76d1166503d5c1e32fa1d5959bf81328c1ea4a2706a2b40da465a95f41ba3eea"
     },
@@ -188,6 +208,46 @@
     {
       "path": "examples/pro/cdc-growth-charts/wtstat.csv",
       "sha256": "0f75b6ef7ac725c311bd3ff9d50c5b3b415b7faa00c99126b04f4f9a1c773db3"
+    },
+    {
+      "path": "examples/pro/chinook-Customer.Fax.by_Country.csv",
+      "sha256": "4911f3c26bd301bff72504c9b0980452dd63b7d0c9f2956bb7b03dd330c107a5"
+    },
+    {
+      "path": "examples/pro/chinook-Customer.Phone.by_Country.csv",
+      "sha256": "f2d6c87a9d1dd4373126b3ea17cad1b7497a5e0347739ec3396fa0e31467d97a"
+    },
+    {
+      "path": "examples/pro/chinook-Customer.PostalCode.by_Country.csv",
+      "sha256": "0b76eb75e6454e3e9da35e6fda10bd66774658023b65e33f45a1207bfed6b659"
+    },
+    {
+      "path": "examples/pro/chinook-Customer.places.by_Country.csv",
+      "sha256": "b09099563d6d92963b74a17724ef3312b0836cf22297d42c2c1ca2ecfa4ae2c0"
+    },
+    {
+      "path": "examples/pro/chinook-countries.csv",
+      "sha256": "0eee769db74c5b8d2de43e79ee2abcfb6b524913c8db6481a49ff1a33d66b7e2"
+    },
+    {
+      "path": "examples/pro/chinook-employee-contact.csv",
+      "sha256": "78cd1a7fddc14e761b562ce09eb7f5c5a4d7e0102ad08ae55c3b78f17d4a5da7"
+    },
+    {
+      "path": "examples/pro/chinook-employee-details.xml",
+      "sha256": "bdc99b69916044259ba341a99570d6f9c680a13a6f6402874e9bbf429530b5a6"
+    },
+    {
+      "path": "examples/pro/chinook-person.xml",
+      "sha256": "0b94017ba82ce9c6b3167794e3d301e9b96eb6a288970d7cfe3b67cd59d4ce4b"
+    },
+    {
+      "path": "examples/pro/chinook-title.xml",
+      "sha256": "e6e989acb2fd4c43057a5485bd8553e708570c577ab6a19c02a92bc07e1bcf89"
+    },
+    {
+      "path": "examples/pro/chinook-words.csv",
+      "sha256": "836f65c934122e065b24b87180684232f30f8eaf658f716b4e763c5b4ca5f551"
     },
     {
       "path": "examples/pro/city_province_postal_ca.csv",
@@ -248,6 +308,34 @@
     {
       "path": "examples/pro/d6-lib.xml",
       "sha256": "1ef76bc6969cb509c9036e28fcdad6f2a493380045aebfba1a0f77b007f6f858"
+    },
+    {
+      "path": "examples/pro/database-chinook.xml",
+      "sha256": "3fb472bdd67f61d952e94c050a099c5b36b08b3ebee08bf8d9920a222cc65a66"
+    },
+    {
+      "path": "examples/pro/database-clinic-rules.xml",
+      "sha256": "89f075678aa3b46d1ee878abf26c05ac692bbe0d7852d3c57cec8e0c9da01763"
+    },
+    {
+      "path": "examples/pro/database-clinic-schema.sql",
+      "sha256": "52ed39254c3965ea2c72e0e60dac13a5e9e4dc81450d59bca0b7cc43da2a9735"
+    },
+    {
+      "path": "examples/pro/database-clinic.xml",
+      "sha256": "f57b3b260561b0b892f7211d8ae667cf67f781639af95806afcb9ee1e341f849"
+    },
+    {
+      "path": "examples/pro/database-mailings.xml",
+      "sha256": "7165e65b4952f885bc19e022aaea24c771ff0e79170fa9204ae290e8645c2a4c"
+    },
+    {
+      "path": "examples/pro/database-returns.xml",
+      "sha256": "f951ca4aedf8ed315ea8af33d00f1543a2a529ebe68830cb7f20ef692def59e4"
+    },
+    {
+      "path": "examples/pro/database-shop.xml",
+      "sha256": "665bf8344fb245c0f8a5a641826386d67a99017095fbe8e0858d14c4c9f93831"
     },
     {
       "path": "examples/pro/date-of-birth.csv",
@@ -798,6 +886,10 @@
       "sha256": "b501451e7303da49a7df19b4f3caa582cf412bdd7cf343d83c769cdac14adf31"
     },
     {
+      "path": "examples/pro/otel-shop.xml",
+      "sha256": "e88f01570e198a373ffce4e6584b1859dd8398cc787c1d8d4acaa8225de37e73"
+    },
+    {
       "path": "examples/pro/person-model.csv",
       "sha256": "0e0fc5d3fa13f9ed0d723fc6365774dfd13a54edf4ed76fc4504747bca5983cb"
     },
@@ -844,6 +936,10 @@
     {
       "path": "examples/pro/process-flow-atm.xml",
       "sha256": "0100628a793a2defee11e83186e33fb7fb1a142dc4a533460661b78c36e04170"
+    },
+    {
+      "path": "examples/pro/process-flow-blocking.xml",
+      "sha256": "2fe2e1c8f94ec01562985aafeacc536812bebebd7de59bc9149b82f17e865069"
     },
     {
       "path": "examples/pro/process-flow-callcentre.csv",
@@ -932,6 +1028,10 @@
     {
       "path": "examples/pro/process-flow-lifts-day.xml",
       "sha256": "2184d5d2dbacb43d216f89e1fd18c21159e58677a0f285a4a55a75a3f8314914"
+    },
+    {
+      "path": "examples/pro/process-flow-machine-repair.xml",
+      "sha256": "ec29b37ae35e33597bd57cd65828ce2423f53d3c4aedbf75dabdfbf715eb45b3"
     },
     {
       "path": "examples/pro/process-flow-marketplace.xml",
@@ -1191,19 +1291,19 @@
     },
     {
       "path": "plugins/spicegrinder/skills/build-spicegrinder-model/references/Model-File-Format-Reference.md",
-      "sha256": "166bcd83cd73045f27235ed52473281ba2f86522f1a977434b85d5a918bef2df"
+      "sha256": "871d0f552e51eba18c6454b8133055e505613933e42fcf159270607b85e9541c"
     },
     {
       "path": "plugins/spicegrinder/skills/build-spicegrinder-model/references/catalog-grounding.md",
-      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
+      "sha256": "b7d655e9009545d4eca342163b69c50d4941b3c48379f66374da1696cf4bbe13"
     },
     {
       "path": "plugins/spicegrinder/skills/build-spicegrinder-model/references/component-catalog.md",
-      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+      "sha256": "0fe795d32bb0cfe63c960870e1c5d46c0fd571429381f19044088dfa8f8b9c1a"
     },
     {
       "path": "plugins/spicegrinder/skills/build-spicegrinder-model/references/component-index.md",
-      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
+      "sha256": "a7e1112ce6feb2d60b23c4f364dc391e4d1f8a2c8adbd3ac0a3e77871b1fdf3c"
     },
     {
       "path": "plugins/spicegrinder/skills/build-spicegrinder-model/references/java-and-jar.md",
@@ -1211,7 +1311,7 @@
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/Model-File-Format-Reference.md",
-      "sha256": "166bcd83cd73045f27235ed52473281ba2f86522f1a977434b85d5a918bef2df"
+      "sha256": "871d0f552e51eba18c6454b8133055e505613933e42fcf159270607b85e9541c"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/Recur-Patterns.md",
@@ -1219,15 +1319,15 @@
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/catalog-grounding.md",
-      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
+      "sha256": "b7d655e9009545d4eca342163b69c50d4941b3c48379f66374da1696cf4bbe13"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/component-catalog.md",
-      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+      "sha256": "0fe795d32bb0cfe63c960870e1c5d46c0fd571429381f19044088dfa8f8b9c1a"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/component-index.md",
-      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
+      "sha256": "a7e1112ce6feb2d60b23c4f364dc391e4d1f8a2c8adbd3ac0a3e77871b1fdf3c"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/event-log-recipes.md",
@@ -1243,15 +1343,15 @@
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/pattern-map.md",
-      "sha256": "8075a7ea2a5e4345b13b7534a0d86ce8aeac5aebf31ac922b28e6fa70389ff59"
+      "sha256": "5863c231b8a8e5c0841ea811da5d9200e3b54c845d589513841685c9761cb602"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/processflow-features.md",
-      "sha256": "a9b6611f55afa5d71c8fa588e8b9230f524fdd5a9f7fda9c3f616ce120edf3a2"
+      "sha256": "0a0796491c7ea492fae5b7ee73a83194c5daecb5c9b0baaa590bd9c62a8f9c52"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/sample-index.md",
-      "sha256": "3949035306a78aadc44cbe1345e95b9cdce9558a770a66e61a7c18b0a2aeff14"
+      "sha256": "1545f57dfa35cce3641de6cd365ec52b8999853befc19e29d4dc32f445d6fd77"
     },
     {
       "path": "plugins/spicegrinder/skills/create-spicegrinder-simulation/references/slot-models.md",
@@ -1263,39 +1363,39 @@
     },
     {
       "path": "plugins/spicegrinder/skills/explain-model/references/Model-File-Format-Reference.md",
-      "sha256": "166bcd83cd73045f27235ed52473281ba2f86522f1a977434b85d5a918bef2df"
+      "sha256": "871d0f552e51eba18c6454b8133055e505613933e42fcf159270607b85e9541c"
     },
     {
       "path": "plugins/spicegrinder/skills/explain-model/references/catalog-grounding.md",
-      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
+      "sha256": "b7d655e9009545d4eca342163b69c50d4941b3c48379f66374da1696cf4bbe13"
     },
     {
       "path": "plugins/spicegrinder/skills/explain-model/references/component-catalog.md",
-      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+      "sha256": "0fe795d32bb0cfe63c960870e1c5d46c0fd571429381f19044088dfa8f8b9c1a"
     },
     {
       "path": "plugins/spicegrinder/skills/explain-model/references/component-index.md",
-      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
+      "sha256": "a7e1112ce6feb2d60b23c4f364dc391e4d1f8a2c8adbd3ac0a3e77871b1fdf3c"
     },
     {
       "path": "plugins/spicegrinder/skills/extend-spicegrinder/references/Customization.md",
-      "sha256": "cac18e7617e85828d5e29c732b2ee764b3f280f7d6df40ca83906899bc556133"
+      "sha256": "06f5598f443948bb78bfaf9f43ba840d592b8d405c09f6854b0904d25bba27a0"
     },
     {
       "path": "plugins/spicegrinder/skills/extend-spicegrinder/references/ModelAnalyzerApp.md",
-      "sha256": "bb701eba0673cc40e2355068e1caa4636f0ad6664bdcf75793e2f610ace2198c"
+      "sha256": "267e1e49b8991cd794052e66cac90b848127195b5f13846d935b872c372e8ee4"
     },
     {
       "path": "plugins/spicegrinder/skills/extend-spicegrinder/references/catalog-grounding.md",
-      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
+      "sha256": "b7d655e9009545d4eca342163b69c50d4941b3c48379f66374da1696cf4bbe13"
     },
     {
       "path": "plugins/spicegrinder/skills/extend-spicegrinder/references/component-catalog.md",
-      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+      "sha256": "0fe795d32bb0cfe63c960870e1c5d46c0fd571429381f19044088dfa8f8b9c1a"
     },
     {
       "path": "plugins/spicegrinder/skills/extend-spicegrinder/references/component-index.md",
-      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
+      "sha256": "a7e1112ce6feb2d60b23c4f364dc391e4d1f8a2c8adbd3ac0a3e77871b1fdf3c"
     },
     {
       "path": "plugins/spicegrinder/skills/extend-spicegrinder/references/java-and-jar.md",
@@ -1303,7 +1403,7 @@
     },
     {
       "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/evals.json",
-      "sha256": "937e23d5fb679c152b0b92cd20528750abe49bac9f7d8783cedd33675d896f90"
+      "sha256": "d161de0fce587c0764563721eaa2742a4790926f3c4c886f8551391b79aea46c"
     },
     {
       "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/files/customer_transactions.csv",
@@ -1322,36 +1422,20 @@
       "sha256": "461e2e22b6e889b4d2879c4654cb423a18a96a35eb793b577b56f2629d271a1e"
     },
     {
-      "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/files/relational-shop/customers.csv",
-      "sha256": "c1bc64b4f2e54c5a4e6250646502a37249c470ae45ac7579d9e6b2f91a1772c5"
-    },
-    {
-      "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/files/relational-shop/order_items.csv",
-      "sha256": "f1d438b780f5be5c40111c622ebf4a8c8907f6c9a20e2ef9de8eebbd01c6c7b3"
-    },
-    {
-      "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/files/relational-shop/orders.csv",
-      "sha256": "0dc6ed7ce39ced40e10ea0b5e1c79a8142541db6c4fbd689103b228baf7e5732"
-    },
-    {
-      "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/files/relational-shop/products.csv",
-      "sha256": "b8cc30e842fc339e858ba070b8988f89589c3a68142551654c1db9fae5479543"
-    },
-    {
       "path": "plugins/spicegrinder/skills/fit-model-to-sample/evals/files/sensor_readings.csv",
       "sha256": "3cc57c179b496780b5ede65baabda4178daaaa817a409f027035f1b409ed9cb9"
     },
     {
       "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/catalog-grounding.md",
-      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
+      "sha256": "b7d655e9009545d4eca342163b69c50d4941b3c48379f66374da1696cf4bbe13"
     },
     {
       "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/component-catalog.md",
-      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+      "sha256": "0fe795d32bb0cfe63c960870e1c5d46c0fd571429381f19044088dfa8f8b9c1a"
     },
     {
       "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/component-index.md",
-      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
+      "sha256": "a7e1112ce6feb2d60b23c4f364dc391e4d1f8a2c8adbd3ac0a3e77871b1fdf3c"
     },
     {
       "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/correlation-and-mixtures.md",
@@ -1374,36 +1458,32 @@
       "sha256": "3b1638a8e9b70c07db6d0504b2412a711a5c263f2a8e0888227a2ed7c20406b1"
     },
     {
-      "path": "plugins/spicegrinder/skills/fit-model-to-sample/references/several-tables.md",
-      "sha256": "a79ba48ac269959d1b9fe4e10aeea247b679a7557bfeeec27008402dd778a6f2"
-    },
-    {
       "path": "plugins/spicegrinder/skills/pii-audit/references/catalog-grounding.md",
-      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
+      "sha256": "b7d655e9009545d4eca342163b69c50d4941b3c48379f66374da1696cf4bbe13"
     },
     {
       "path": "plugins/spicegrinder/skills/pii-audit/references/component-catalog.md",
-      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+      "sha256": "0fe795d32bb0cfe63c960870e1c5d46c0fd571429381f19044088dfa8f8b9c1a"
     },
     {
       "path": "plugins/spicegrinder/skills/pii-audit/references/component-index.md",
-      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
+      "sha256": "a7e1112ce6feb2d60b23c4f364dc391e4d1f8a2c8adbd3ac0a3e77871b1fdf3c"
     },
     {
       "path": "plugins/spicegrinder/skills/tune-model-performance/references/ModelAnalyzerApp.md",
-      "sha256": "bb701eba0673cc40e2355068e1caa4636f0ad6664bdcf75793e2f610ace2198c"
+      "sha256": "267e1e49b8991cd794052e66cac90b848127195b5f13846d935b872c372e8ee4"
     },
     {
       "path": "plugins/spicegrinder/skills/tune-model-performance/references/catalog-grounding.md",
-      "sha256": "780ac6b46b82e172bba3afd47838c6b404332ffef19a61a80821bd6beb192a86"
+      "sha256": "b7d655e9009545d4eca342163b69c50d4941b3c48379f66374da1696cf4bbe13"
     },
     {
       "path": "plugins/spicegrinder/skills/tune-model-performance/references/component-catalog.md",
-      "sha256": "d33d51be8d9d8f968065bc7c173842e49d929da1892392311f0fd21cdf1ac64e"
+      "sha256": "0fe795d32bb0cfe63c960870e1c5d46c0fd571429381f19044088dfa8f8b9c1a"
     },
     {
       "path": "plugins/spicegrinder/skills/tune-model-performance/references/component-index.md",
-      "sha256": "b59d59d85ae66db94161247a7ace6eb769f6a7563ace978181731b29612b36f0"
+      "sha256": "a7e1112ce6feb2d60b23c4f364dc391e4d1f8a2c8adbd3ac0a3e77871b1fdf3c"
     },
     {
       "path": "plugins/spicegrinder/skills/tune-model-performance/references/java-and-jar.md",
@@ -1413,7 +1493,7 @@
   "owned": [
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "2471710a38018f6b227c9a0c155133933196e3168d88729d816df53e125c6cc5"
+      "sha256": "ac465347dcf07dffa80d0e90e3c75c0135c45dd7d84b99afc8c0bbb248a695ef"
     },
     {
       "path": ".github/workflows/validate-community-models.yml",
@@ -1453,7 +1533,7 @@
     },
     {
       "path": "plugins/spicegrinder/.claude-plugin/plugin.json",
-      "sha256": "d4848b1973693c1c2dc9fe50cc728e0ee58c34bd0daaa5f40839eef3e266e5e2"
+      "sha256": "5025d6f138e69dfb91d8434dd77f2d77b10a8ed3e3433a6f5b8fd25aa32737db"
     },
     {
       "path": "plugins/spicegrinder/LICENSE",
@@ -1497,6 +1577,6 @@
     }
   ],
   "schema": 1,
-  "snapshot_id": "0e34eb04d92dbcde",
+  "snapshot_id": "47940b17283d432e",
   "target": "cookbook"
 }

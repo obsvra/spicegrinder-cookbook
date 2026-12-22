@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A table library (D70): this database takes its customers from the shop database beside it, so the shop's
+     fitted customer table (signup dates, segments, gaps in the numbering) is written once and serves both.
+     file= names the library, from= the table in it; count= here replaces the shop's, and the shop's shared
+     declares fill in what this file does not declare. The mailings table is this database's own.
+       grind database-mailings.xml with out=out/: 500 customers and a mailing for each
+       normalize database-mailings.xml: the same database as one file, with the customers table written in -->
+<database seed="20261206">
+	<table name="customers" file="database-shop.xml" from="customers" count="${round(scale * 500)}"/>
+	<table name="mailings" key="mailing_id" start="1" ref="customer_id: customers" columns="customer_id, mailing_id, opened">
+		<root node="Out"/>
+		<nodes>
+			<!-- one mailing per customer, in customer order; about one in four is opened -->
+			<Rows name="Cust" table="customers" columns="customer_id"/>
+			<Constant name="Id" value="0"/>
+			<Categorical name="Opened" weights="3, 1"/>
+			<Append name="Out"><input name="Cust"/><input name="Id"/><input name="Opened"/></Append>
+		</nodes>
+	</table>
+</database>

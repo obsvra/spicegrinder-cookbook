@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Anomaly detection benchmark with known truth (USE-5, D75): a web service's metrics per minute, with every incident labeled.
+
+  One row is one minute; 43,200 rows are 30 days. Minute 0 is midnight.
+    requests        requests in the minute: a daily cycle (quiet at night, busiest mid-afternoon)
+    p50_ms, p95_ms  latency percentiles. They rise with load on their own (busy hours are slower), which is what makes a mild
+                    incident hard to tell from a busy hour
+    errors          failed requests in the minute
+    cpu_pct         CPU of the service
+    truth_anomaly   1 inside an incident
+    truth_kind      0 none; 1 traffic spike (2.5 times the requests, so latency and errors follow); 2 slowdown (latency 1.6 times,
+                    mild); 3 error burst (5% of requests fail); 4 memory leak (latency and CPU creep up minute by minute, for 2 to 4
+                    hours, then a restart clears it)
+    truth_incident  the incident's number, counting from 1; 0 outside incidents
+  Incidents start at random, incidentRate a day on average (default 3), and last 10 to 60 minutes (a leak 120 to 240).
+  Drop the truth_ columns before training. Metrics: precision, recall and F1 per minute, and the share of incidents detected
+  (an incident counts when any of its minutes is flagged) with the delay to the first flag. See docs/Benchmarks.md.
+
+  The incident state is a Recur carried from minute to minute (kind, minutes left, minutes elapsed, the count); the metrics are
+  one Calculate over it and the minute's own noise.
+  Run it: grind with a count of 43200 and a header. Levers: the declares incidentRate and load.
+  Free: Sequence, Uniform, Normal, Append, Recur, Calculate and ToInteger only.
+-->
+<dataset seed="20261209" columns="minute, requests, p50_ms, p95_ms, errors, cpu_pct, truth_anomaly, truth_kind, truth_incident">
+  <definitions>
+    <declare name="incidentRate" value="3" type="number" min="0" max="100"/>
+    <declare name="load" value="1200" type="number" min="10" max="1000000"/>
+  </definitions>
+  <root node="Out"/>
+  <nodes>
+    <Sequence name="Minute" start="0" step="1"/>
+    <Uniform name="StartU" min="0" max="1"/>
+    <Uniform name="KindU" min="0" max="1"/>
+    <Uniform name="LengthU" min="0" max="1"/>
+    <Normal name="ZRequests" mean="0" sigma="1"/>
+    <Normal name="ZP50" mean="0" sigma="0.08"/>
+    <Normal name="ZP95" mean="0" sigma="0.1"/>
+    <Normal name="ZErrors" mean="0" sigma="1"/>
+    <Normal name="ZCpu" mean="0" sigma="3"/>
+    <Append name="Draws">
+      <input name="StartU"/>
+      <input name="KindU"/>
+      <input name="LengthU"/>
+      <input name="Minute"/>
+      <input name="ZRequests"/>
+      <input name="ZP50"/>
+      <input name="ZP95"/>
+      <input name="ZErrors"/>
+      <input name="ZCpu"/>
+    </Append>
+    <!-- The incident state; each row is the new state (kind, left, elapsed, n) followed by the draws. -->
+    <Recur name="Incidents" state="kind=0, left=0, elapsed=0, n=0" inputs="u0, u1, u2" appendInput="true"
+        expression="let start = kind == 0 &amp;&amp; u0 &lt; ${incidentRate} / 1440;
+          let k = 1 + floor(u1 * 4);
+          let ongoing = kind &gt; 0 &amp;&amp; left &gt; 1;
+          kind = if(start, k, if(ongoing, kind, 0));
+          left = if(start, if(k == 4, 120 + floor(u2 * 121), 10 + floor(u2 * 51)), if(ongoing, left - 1, 0));
+          elapsed = if(start, 0, if(ongoing, elapsed + 1, 0));
+          n = n + start">
+      <input name="Draws"/>
+    </Recur>
+    <!-- columns in: 0 kind, 1 left, 2 elapsed, 3 n, 4-6 the uniforms, 7 minute, 8 zRequests, 9 zP50, 10 zP95, 11 zErrors, 12 zCpu -->
+    <Calculate name="Metrics" dimension="9" expression="let kind = x[0]; let m = x[7];
+        let hod = mod(m / 60, 24);
+        let avg = ${load} * (0.55 + 0.45 * sin(2 * pi * (hod - 9) / 24)) * if(kind == 1, 2.5, 1);
+        let req = max(0, round(avg + sqrt(avg) * x[8]));
+        let util = req / (2 * ${load});
+        let leak = if(kind == 4, x[2], 0);
+        let p50 = 35 * (1 + 2 * util * util * util) * if(kind == 2, 1.6, 1) * (1 + 0.006 * leak) * exp(x[9]);
+        let p95 = p50 * 2.8 * exp(x[10]);
+        let rate = 0.002 + 0.3 * max(0, util - 1) + if(kind == 3, 0.05, 0);
+        let e = req * rate;
+        y[0] = m; y[1] = req; y[2] = round(p50 * 10) / 10; y[3] = round(p95 * 10) / 10;
+        y[4] = max(0, round(e + sqrt(e) * x[11]));
+        y[5] = round(min(100, max(0, 12 + 60 * util + 0.25 * leak + x[12])) * 10) / 10;
+        y[6] = kind &gt; 0; y[7] = kind; y[8] = if(kind &gt; 0, x[3], 0)">
+      <input name="Incidents"/>
+    </Calculate>
+    <ToInteger name="Out" mode="round" indexes="0, 1, 4, 6, 7, 8">
+      <input name="Metrics"/>
+    </ToInteger>
+  </nodes>
+</dataset>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Blocking: a cutter that stops when the buffer in front of the welder is full (Pro; every number is a placeholder)
+
+  A two-machine line with room for two parts between the machines, in one ProcessFlow node; the clock is in minutes.
+  "Blocking after service" is written with pools and two zero-time handoff stations. Nothing new is needed:
+    resources="Cutter:1, Buffer:2, Welder:1"     each machine is a pool of one unit; the buffer is a pool of two places.
+    Cut     needs Cutter and keeps it          a cut part holds the cutter after its cut is done...
+    Hand    needs Buffer, keeps it, releases Cutter   ...until it gets a buffer place; only then is the cutter free for the next
+                                                part. While the buffer is full the part waits at Hand, still holding the cutter:
+                                                the cutter is blocked.
+    Pull    needs Welder, keeps it, releases Buffer   a buffered part frees its place when the welder takes it.
+    Weld    releases Welder                     the welder is free again when the weld is done.
+  Cut and Weld draw their times (exponential, means 1 and 1.1 minutes); Hand and Pull take no time. Raw parts arrive fast and balk
+  when one is already waiting (queueLimit="Cut: 1 > exit"), so the cutter is almost never starved and the line runs flat out.
+  Output is one row per part that left: exitTime, entity, sojourn, wait, service, visits, timeouts, balks (balks 1: a raw part
+  that was not needed, and left at once).
+
+  To run it:        grind with a count of 200000 on samples/pro/process-flow-blocking.xml
+  What to look for: the parts with balks 0 are the finished ones; they leave at about 0.76 a minute. A saturated two-machine line with
+                    exponential times and a buffer of 2 is a birth-death chain on 0 to 4 parts past the cutter, which gives
+                    0.909 x (1 - 0.164) = 0.760 parts a minute and the cutter blocked 24 percent of the time. With an unlimited
+                    buffer the line would make 0.909, the welder's rate; the buffer of 2 costs 16 percent of it. With this seed, 15,098
+                    parts finish in 19,944 minutes: 0.757 a minute.
+-->
+<dataset seed="20261207" columns="exitTime, entity, sojourn, wait, service, visits, timeouts, balks">
+  <root node="Line"/>
+  <nodes>
+    <Exponential name="Raw" lambda="10"/>
+    <Exponential name="CutTime" lambda="1"/>
+    <Exponential name="WeldTime" lambda="0.909091"/>
+    <Constant name="Instant" value="0"/>
+    <ProcessFlow name="Line"
+      stations="Cut:inf, Hand:inf, Pull:inf, Weld:inf"
+      routing="Cut>Hand:1; Hand>Pull:1; Pull>Weld:1; Weld>exit:1"
+      resources="Cutter:1, Buffer:2, Welder:1"
+      needs="Cut: Cutter; Hand: Buffer; Pull: Welder"
+      keeps="Cut: Cutter; Hand: Buffer; Pull: Welder"
+      releases="Hand: Cutter; Pull: Buffer; Weld: Welder"
+      queueLimit="Cut: 1 > exit"
+      output="entities">
+      <input name="Raw" role="arrival"/>
+      <input name="CutTime" role="service.Cut"/>
+      <input name="Instant" role="service.Hand, service.Pull"/>
+      <input name="WeldTime" role="service.Weld"/>
+    </ProcessFlow>
+  </nodes>
+</dataset>

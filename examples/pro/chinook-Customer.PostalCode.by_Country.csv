@@ -1,0 +1,30 @@
+Country,PostalCode,weight
+Argentina,9999,1
+Australia,9999,1
+Austria,9999,1
+Belgium,9999,1
+Brazil,99999-999,5
+Canada,A9A 9A9,8
+Chile,,1
+Czech Republic,19999,2
+Denmark,9999,1
+Finland,99999,1
+France,99999,5
+Germany,99999,4
+Hungary,A-9999,1
+India,999999,2
+Ireland,,1
+Italy,99999,1
+Netherlands,9999,1
+Norway,9999,1
+Poland,99-999,1
+Portugal,,2
+Spain,99999,1
+Sweden,99999,1
+USA,9999,1
+USA,99999,8
+USA,99999-999,1
+USA,99999-9999,3
+United Kingdom,A9 9AA,1
+United Kingdom,AA9 9AA,1
+United Kingdom,AA9A 9AA,1

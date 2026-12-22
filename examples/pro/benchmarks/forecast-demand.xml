@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Forecasting benchmark with known truth (USE-5, D75): two years of hourly orders at a store, and the mean they were drawn from.
+
+  One row is one hour. Hour 0 is a Monday at midnight; 17,520 rows are two years of 365 days.
+    orders        a Poisson count with mean truth_mean: this is the series to forecast
+    truth_mean    the mean orders for that hour, by construction: base x trend x season x holiday x shift
+    truth_trend   slow growth, 15% a year
+    truth_season  the day's shape (a lunch peak and a larger evening one, quiet at night) times the week's (weekends 30% busier)
+    truth_holiday 1 on ordinary days; 0.3 on a closure day (days 357 and 721) and 1.8 on a promotion day (days 325 and 689)
+    truth_shift   1 until day shiftDay, then shiftSize: a level change (a competitor opens) that a model must notice
+  The truth columns are known exactly, so a forecast can be scored against the mean as well as against the noisy count: the
+  first says how much of the error is the model's, the second adds the Poisson noise no model can remove.
+
+  The hard parts: the level shift, and the holidays, which each happen once a year (the training years see each once).
+  Suggested split: train on days 0 to 639 (rows 0 to 15,359), forecast days 640 to 729. Drop the truth_ columns before training.
+  Metric: mean absolute error against truth_mean and against orders, per forecast horizon. See docs/Benchmarks.md.
+
+  Run it: grind with a count of 17520 and a header. Levers: the declares base, shiftDay and shiftSize.
+  Free: Sequence, Calculate, Draw, Append and ToInteger only.
+-->
+<dataset seed="20261207" columns="hour_index, day, hour, weekday, orders, truth_mean, truth_trend, truth_season, truth_holiday, truth_shift">
+  <definitions>
+    <declare name="base" value="30" type="number" min="1" max="100000"/>
+    <declare name="shiftDay" value="480" type="int" min="1" max="100000"/>
+    <declare name="shiftSize" value="0.8" type="number" min="0.1" max="10"/>
+  </definitions>
+  <root node="Out"/>
+  <nodes>
+    <!-- Two clocks, one for the truth columns and one for the draw: a node feeds only one consumer. Neither draws a random number. -->
+    <Sequence name="HourForTruth" start="0" step="1"/>
+    <Sequence name="HourForDraw" start="0" step="1"/>
+    <Calculate name="Truth" dimension="9" expression="let i = x[0]; let day = floor(i / 24); let hod = mod(i, 24); let dow = mod(day, 7);
+        let trend = 1 + 0.15 * day / 365;
+        let season = (0.25 + 1.3 * exp(-(hod - 12.5) * (hod - 12.5) / 4) + 1.8 * exp(-(hod - 18.5) * (hod - 18.5) / 5)) * if(dow &gt;= 5, 1.3, 1);
+        let holiday = if(day == 357 || day == 721, 0.3, if(day == 325 || day == 689, 1.8, 1));
+        let shift = if(day &gt;= ${shiftDay}, ${shiftSize}, 1);
+        y[0] = i; y[1] = day; y[2] = hod; y[3] = dow;
+        y[4] = ${base} * trend * season * holiday * shift; y[5] = trend; y[6] = season; y[7] = holiday; y[8] = shift">
+      <input name="HourForTruth"/>
+    </Calculate>
+    <Draw name="Orders" distribution="Poisson" params="let i = x[0]; let day = floor(i / 24); let hod = mod(i, 24); let dow = mod(day, 7);
+        let trend = 1 + 0.15 * day / 365;
+        let season = (0.25 + 1.3 * exp(-(hod - 12.5) * (hod - 12.5) / 4) + 1.8 * exp(-(hod - 18.5) * (hod - 18.5) / 5)) * if(dow &gt;= 5, 1.3, 1);
+        let holiday = if(day == 357 || day == 721, 0.3, if(day == 325 || day == 689, 1.8, 1));
+        let shift = if(day &gt;= ${shiftDay}, ${shiftSize}, 1);
+        lambda = ${base} * trend * season * holiday * shift">
+      <input name="HourForDraw"/>
+    </Draw>
+    <Append name="Both">
+      <input name="Truth"/>
+      <input name="Orders"/>
+    </Append>
+    <!-- orders (column 9 of Both) goes after the calendar columns; the truth columns are rounded to 6 decimals for the file -->
+    <Calculate name="Ordered" dimension="10" expression="y[4] = x[9]; y[5] = round(x[4] * 1000000) / 1000000; y[6] = round(x[5] * 1000000) / 1000000;
+        y[7] = round(x[6] * 1000000) / 1000000; y[8] = x[7]; y[9] = x[8]">
+      <input name="Both"/>
+    </Calculate>
+    <ToInteger name="Out" mode="round" indexes="0, 1, 2, 3, 4">
+      <input name="Ordered"/>
+    </ToInteger>
+  </nodes>
+</dataset>

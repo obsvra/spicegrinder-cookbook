@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pro/Import library for database-chinook.xml: a title of one to three common words.
+     A title of one, two or three capitalized common words ("Silver Harbor", "Open Window Song"), for an
+     artist, album, track, composer or company name. p1, p2 and p3 are the shares of one, two and three words. -->
+<dataset columns="title">
+	<definitions>
+		<declare name="p1" value="0.3"/>
+		<declare name="p2" value="0.4"/>
+		<declare name="p3" value="0.3"/>
+	</definitions>
+	<root node="Title"/>
+	<nodes>
+		<Mix name="Title">
+			<input name="One" weight="${p1}"/>
+			<input name="Two" weight="${p2}"/>
+			<input name="Three" weight="${p3}"/>
+		</Mix>
+		<FlatFile name="One" file="chinook-words.csv" mode="unweighted"/>
+		<!-- two and three words are joined with PersonAssembler's template: its fields are only strings here -->
+		<PersonAssembler name="Two" format="{givenName} {surname}">
+			<input name="TwoFirst" role="genderGiven"/>
+			<input name="TwoLast" role="surname"/>
+		</PersonAssembler>
+		<Append name="TwoFirst"><input name="TwoBlank"/><input name="TwoW1"/></Append>
+		<Constant name="TwoBlank" value="" type="string"/>
+		<FlatFile name="TwoW1" file="chinook-words.csv" mode="unweighted"/>
+		<FlatFile name="TwoLast" file="chinook-words.csv" mode="unweighted"/>
+		<PersonAssembler name="Three" format="{gender} {givenName} {surname}">
+			<input name="ThreeFirst" role="genderGiven"/>
+			<input name="ThreeLast" role="surname"/>
+		</PersonAssembler>
+		<Append name="ThreeFirst"><input name="ThreeW1"/><input name="ThreeW2"/></Append>
+		<FlatFile name="ThreeW1" file="chinook-words.csv" mode="unweighted"/>
+		<FlatFile name="ThreeW2" file="chinook-words.csv" mode="unweighted"/>
+		<FlatFile name="ThreeLast" file="chinook-words.csv" mode="unweighted"/>
+	</nodes>
+</dataset>
