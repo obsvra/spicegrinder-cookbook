@@ -13,6 +13,8 @@ A user provides a SpiceGrinder model and requests a performance review of it.
 
 Upon user request.
 
+**A `<database>` model (Pro 2.0):** `ModelAnalyzerApp` measures one `<dataset>`, not a database: it doesn't time its tables. Time the whole run instead (`grind db.xml --out out/`, at two `--scale`s to see how it grows), find the slow table with `grind db.xml --out out/ --table NAME` (it still makes the tables that one reads), and review that table's nodes with the steps below. Say which numbers are whole-run timings rather than analyzer measurements.
+
 ## Instructions
 
 1) **Refer to the Model Analyzer documentation.** Every recommendation this skill makes has to name a component that actually exists, with the actual documented performance of that component -- guessing a plausible-sounding set of changes is worse than useless, since it produces a model that either won't load or doesn't actually perform any better. Read `docs/ModelAnalyzerApp.md` from the user's SpiceGrinder repo checkout (check your memory for the configured default location first) for SpiceGrinder's performance profiling process and what the results mean. If that repo can't be found at the expected path, fall back to the bundled snapshot at `references/ModelAnalyzerApp.md`. Also look in the user's `~/.spicegrinder/component-weights.properties` for previously computed costs for specific components.
